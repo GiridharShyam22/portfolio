@@ -6,7 +6,7 @@ const BOOT_LINES = [
   '> loading Giridhar Shyam Samsani...',
   '> mounting AI/ML modules ✓',
   '> connecting full-stack pipelines ✓',
-  '> compiling 5+ production projects ✓',
+  '> compiling production projects ✓',
   '> system ready.',
 ];
 
