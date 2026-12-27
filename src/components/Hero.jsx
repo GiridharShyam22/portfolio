@@ -1,11 +1,10 @@
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Download, Brain, Layers, Database, Eye, MapPin } from 'lucide-react';
 import { useResumeModal } from '../context/ResumeModalContext';
 import TiltSurface from './TiltSurface';
+import GradientASCII from '../reactbits/GradientASCII';
 import heroImg from '../assets/hero.jpg';
-
-const HeroScene = lazy(() => import('./3d/HeroScene'));
 
 function useTypewriter(words, speed = 75, pause = 2000) {
   const [displayed, setDisplayed] = useState(words[0]);
@@ -208,7 +207,7 @@ export default function Hero() {
 
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
   const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.9], [0.22, 0.04]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.9], [0.9, 0.25]);
 
   return (
     <section
@@ -216,15 +215,30 @@ export default function Hero() {
       id="home"
       className="relative min-h-screen flex items-center pt-28 pb-20 px-6 md:px-12 overflow-hidden"
     >
-      {/* Subtle 3D ambient hero background */}
+      {/* GradientASCII Interactive Background */}
       <motion.div
         aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none"
         style={{ opacity: bgOpacity }}
       >
-        <Suspense fallback={null}>
-          <HeroScene />
-        </Suspense>
+        <GradientASCII
+          colors={['#1e3fd8', '#f6f8ff', '#a5d8ff', '#38bdf8']}
+          shape="horizon"
+          characters=" =+xX0S8#@"
+          cellSize={18}
+          density={0.8}
+          glyphOpacity={0.35}
+          gradientOpacity={0.42}
+          glow={0.08}
+          lightMode={true}
+          mouseInteraction={true}
+          clickEffect="wave"
+        />
+        {/* Seamless blend into page background */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-40"
+          style={{ background: 'linear-gradient(to bottom, transparent, #F5F7FA)' }}
+        />
       </motion.div>
 
       <div className="max-w-7xl w-full mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center relative z-10">
