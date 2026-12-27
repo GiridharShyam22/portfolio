@@ -82,18 +82,18 @@ export default function Experience() {
           transition={{ duration: 0.65 }}
           className="mb-14"
         >
-          <span className="chapter-label-dark mb-4">Chapter 04 — Experience</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EEF1F7] leading-tight">
+          <span className="chapter-label mb-4">Chapter 04 — Experience</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#141923] leading-tight">
             Internships, leadership{' '}
-            <span className="text-[#9AA5BA]">& recognition.</span>
+            <span className="text-[#647087]">& recognition.</span>
           </h2>
         </motion.div>
 
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start">
           {/* Left: Internships Timeline */}
           <div className="space-y-5">
-            <div className="flex items-center gap-2.5 text-sm font-semibold text-[#EEF1F7] mb-2">
-              <Briefcase className="w-4 h-4 text-[#9AA5BA]" />
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-[#141923] mb-2">
+              <Briefcase className="w-4 h-4 text-[#647087]" />
               Experience
             </div>
 
@@ -105,20 +105,20 @@ export default function Experience() {
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ delay: i * 0.08, duration: 0.6 }}
               >
-                <TiltSurface maxTilt={4} lift={3} className="surface-panel-dark p-6 md:p-7">
+                <TiltSurface maxTilt={4} lift={3} className="surface-panel p-6 md:p-7">
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
-                    <span className="surface-chip-dark px-3 py-1 text-xs font-medium">
+                    <span className="surface-chip px-3 py-1 text-xs font-medium">
                       {item.period}
                     </span>
-                    <span className="text-xs font-medium text-[#9AA5BA]">{item.org}</span>
+                    <span className="text-xs font-medium text-[#647087]">{item.org}</span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#EEF1F7] mb-3">{item.title}</h3>
+                  <h3 className="text-xl font-bold text-[#141923] mb-3">{item.title}</h3>
 
                   <ul className="space-y-2.5">
                     {item.points.map((pt, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#CBD3E1]">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#9AA5BA] flex-shrink-0" />
+                      <li key={idx} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3B4457]">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#647087] flex-shrink-0" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -131,8 +131,8 @@ export default function Experience() {
           {/* Right: Achievements & Certifications */}
           <div className="space-y-8">
             <div>
-              <div className="flex items-center gap-2.5 text-sm font-semibold text-[#EEF1F7] mb-4">
-                <Users className="w-4 h-4 text-[#9AA5BA]" />
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-[#141923] mb-4">
+                <Users className="w-4 h-4 text-[#647087]" />
                 Achievements & Leadership
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
@@ -148,16 +148,16 @@ export default function Experience() {
                     <TiltSurface
                       maxTilt={5}
                       lift={3}
-                      className="surface-panel-dark p-5 h-full"
+                      className="surface-panel p-5 h-full"
                       style={{ borderRadius: 'var(--radius-md)' }}
                     >
-                      <span className="surface-chip-dark inline-block px-2.5 py-0.5 text-[11px] font-medium mb-3">
+                      <span className="surface-chip inline-block px-2.5 py-0.5 text-[11px] font-medium mb-3">
                         {item.label}
                       </span>
-                      <h4 className="text-sm font-semibold text-[#EEF1F7] leading-snug mb-1.5">
+                      <h4 className="text-sm font-semibold text-[#141923] leading-snug mb-1.5">
                         {item.title}
                       </h4>
-                      <p className="text-xs leading-relaxed text-[#9AA5BA]">{item.desc}</p>
+                      <p className="text-xs leading-relaxed text-[#647087]">{item.desc}</p>
                     </TiltSurface>
                   </motion.div>
                 ))}
@@ -167,14 +167,14 @@ export default function Experience() {
             {/* Certifications with gentle collapse toggle */}
             <div>
               <div className="flex items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-2.5 text-sm font-semibold text-[#EEF1F7]">
-                  <Award className="w-4 h-4 text-[#9AA5BA]" />
+                <div className="flex items-center gap-2.5 text-sm font-semibold text-[#141923]">
+                  <Award className="w-4 h-4 text-[#647087]" />
                   Certifications ({CERTIFICATIONS.length})
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowAllCerts((prev) => !prev)}
-                  className="text-xs font-medium text-[#9AA5BA] hover:text-[#EEF1F7] inline-flex items-center gap-1 transition-colors"
+                  className="text-xs font-medium text-[#647087] hover:text-[#141923] inline-flex items-center gap-1 transition-colors"
                 >
                   {showAllCerts ? 'Collapse' : 'Expand'}
                   {showAllCerts ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -190,11 +190,11 @@ export default function Experience() {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="surface-panel-dark divide-y divide-[rgba(238,241,247,0.08)]" style={{ borderRadius: 'var(--radius-md)' }}>
+                    <div className="surface-panel divide-y divide-[rgba(20,25,35,0.08)]" style={{ borderRadius: 'var(--radius-md)' }}>
                       {CERTIFICATIONS.map((cert) => (
                         <div key={cert.title} className="flex items-center justify-between gap-4 px-5 py-3.5">
-                          <span className="text-sm text-[#EEF1F7]/90 leading-snug">{cert.title}</span>
-                          <span className="surface-chip-dark px-2.5 py-1 text-[11px] font-medium flex-shrink-0">
+                          <span className="text-sm text-[#141923] leading-snug">{cert.title}</span>
+                          <span className="surface-chip px-2.5 py-1 text-[11px] font-medium flex-shrink-0">
                             {cert.issuer}
                           </span>
                         </div>

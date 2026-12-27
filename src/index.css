@@ -75,15 +75,11 @@ html {
 }
 
 body {
-  background: linear-gradient(
-    180deg,
-    #F5F7FA 0%,
-    #EEF2F8 22%,
-    #DCE3EF 48%,
-    #252D3D 62%,
-    #141923 82%,
-    #090C11 100%
-  );
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgba(20, 25, 35, 0.045) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 50% at 88% 32%, rgba(20, 25, 35, 0.03) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 12% 76%, rgba(20, 25, 35, 0.025) 0%, transparent 65%),
+    var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: clip;
@@ -150,51 +146,6 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   color: var(--ink-mid);
-}
-
-/* Dark elevated 3D surfaces for the deeper bottom chapters */
-.surface-panel-dark {
-  background: linear-gradient(155deg, rgba(29, 36, 50, 0.90), rgba(18, 22, 31, 0.95));
-  border: 1px solid rgba(238, 241, 247, 0.11);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(238, 241, 247, 0.06);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-.surface-elevated-dark {
-  background: linear-gradient(155deg, rgba(26, 32, 44, 0.96), rgba(13, 16, 24, 0.98));
-  border: 1px solid rgba(238, 241, 247, 0.14);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(238, 241, 247, 0.08);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-}
-
-.surface-chip-dark {
-  background: rgba(238, 241, 247, 0.07);
-  border: 1px solid rgba(238, 241, 247, 0.12);
-  border-radius: var(--radius-pill);
-  color: #CBD3E1;
-}
-
-.chapter-label-dark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #9AA5BA;
-}
-
-.chapter-label-dark::before {
-  content: '';
-  width: 24px;
-  height: 1px;
-  border-radius: var(--radius-pill);
-  background: rgba(238, 241, 247, 0.25);
 }
 
 /* Primary action button — the ONLY element using --action cobalt */
