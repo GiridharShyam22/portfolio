@@ -47,29 +47,36 @@ function Node({ position, skill }) {
   
   return (
     <group position={position}>
-      <mesh 
-        onPointerOver={() => setHovered(true)} 
+      <mesh
+        onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
       >
-        <sphereGeometry args={[hovered ? 0.3 : 0.15, 16, 16]} />
-        <meshBasicMaterial color={hovered ? '#ffffff' : '#737373'} />
+        <sphereGeometry args={[hovered ? 0.3 : 0.16, 16, 16]} />
+        <meshBasicMaterial color={hovered ? '#EEF1F7' : '#8A94A8'} />
       </mesh>
-      
-      {/* Halo effect */}
+
+      {/* Subtle halo */}
       <mesh>
-        <sphereGeometry args={[hovered ? 0.5 : 0.25, 16, 16]} />
-        <meshBasicMaterial color={hovered ? '#ffffff' : '#404040'} transparent opacity={0.3} />
+        <sphereGeometry args={[hovered ? 0.48 : 0.26, 16, 16]} />
+        <meshBasicMaterial color={hovered ? '#EEF1F7' : '#586174'} transparent opacity={hovered ? 0.28 : 0.18} />
       </mesh>
 
       <Html
-        position={[0, 0.4, 0]}
+        position={[0, 0.45, 0]}
         center
-        className={`transition-opacity duration-300 pointer-events-none ${hovered ? 'opacity-100' : 'opacity-0'}`}
+        className={`transition-opacity duration-200 pointer-events-none ${hovered ? 'opacity-100' : 'opacity-0'}`}
         zIndexRange={[100, 0]}
       >
-        <div className="flex flex-col items-center bg-[#0b0b0b]/90 border border-[#404040] px-3 py-2 rounded-xl backdrop-blur-sm shadow-xl">
-          <Icon size={24} className="text-white mb-1" />
-          <span className="text-white font-mono text-sm whitespace-nowrap">{skill.name}</span>
+        <div
+          className="flex flex-col items-center px-3 py-2 backdrop-blur-md shadow-xl"
+          style={{
+            background: 'rgba(18, 20, 26, 0.94)',
+            border: '1px solid rgba(238, 241, 247, 0.18)',
+            borderRadius: '14px',
+          }}
+        >
+          <Icon size={20} className="text-[#EEF1F7] mb-1" />
+          <span className="text-[#EEF1F7] text-xs font-medium whitespace-nowrap">{skill.name}</span>
         </div>
       </Html>
     </group>
@@ -126,13 +133,13 @@ function Network() {
   return (
     <group ref={groupRef}>
       {lines.map((line, i) => (
-        <Line 
-          key={i} 
-          points={line} 
-          color="#333333" 
-          lineWidth={1} 
-          transparent 
-          opacity={0.4} 
+        <Line
+          key={i}
+          points={line}
+          color="#3A4152"
+          lineWidth={1}
+          transparent
+          opacity={0.42}
         />
       ))}
       {nodes.map((node, i) => (
@@ -144,11 +151,10 @@ function Network() {
 
 export default function SkillGraph() {
   return (
-    <div className="w-full h-[500px] md:h-[600px] cursor-crosshair">
-      <Canvas camera={{ position: [0, 0, 8], fov: 60 }}>
-        <fog attach="fog" args={['#0b0b0b', 5, 15]} />
+    <div className="w-full h-[360px] md:h-[420px] cursor-grab active:cursor-grabbing rounded-[20px] overflow-hidden">
+      <Canvas camera={{ position: [0, 0, 8.2], fov: 56 }}>
+        <fog attach="fog" args={['#12141A', 6, 16]} />
         <Network />
-        {/* We disable zoom so it doesn't interrupt page scrolling */}
         <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.5} />
       </Canvas>
     </div>

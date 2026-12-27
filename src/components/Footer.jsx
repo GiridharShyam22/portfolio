@@ -1,57 +1,124 @@
-import { motion } from 'framer-motion';
-
 export default function Footer() {
   const year = new Date().getFullYear();
+
   return (
-    <footer className="relative py-10 px-6 md:px-12 overflow-hidden">
-      {/* Top divider */}
-      <div className="section-divider mb-8" />
-
-      {/* Subtle glow */}
-      <div className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse 60% 100% at 50% 100%, rgba(39,39,39,0.12) 0%, transparent 70%)' }} />
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-
-          {/* Logo / name */}
-          <div className="flex items-center gap-3">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black font-mono text-white"
-              style={{
-                background: 'linear-gradient(135deg, #727272, #171717)',
-                boxShadow: '0 0 16px rgba(114,114,114,0.3)',
-              }}
-            >
-              GS
+    <footer className="relative px-6 md:px-12 pb-24 md:pb-12 pt-4">
+      <div className="max-w-7xl mx-auto surface-panel px-8 py-10 md:px-12 md:py-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_0.9fr] gap-8 pb-8 border-b border-[rgba(238,241,247,0.10)]">
+          {/* Brand */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-3">
+              <div
+                className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold"
+                style={{
+                  background: 'rgba(238, 241, 247, 0.10)',
+                  border: '1px solid rgba(238, 241, 247, 0.18)',
+                  color: 'var(--ink)',
+                  fontFamily: 'var(--font-display)',
+                }}
+              >
+                GS
+              </div>
+              <span className="text-base font-bold text-[#EEF1F7]" style={{ fontFamily: 'var(--font-display)' }}>
+                Giridhar Shyam Samsani
+              </span>
             </div>
-            <span className="font-bold text-sm" style={{ color: 'rgba(234,234,234,0.8)' }}>Giridhar Shyam</span>
+            <p className="text-sm leading-relaxed text-[#7F889B] max-w-xs">
+              AI Engineer building multi-agent, Generative AI, and full-stack products from concept to cloud deployment.
+            </p>
           </div>
 
-          {/* Center: copyright */}
-          <p className="text-xs font-mono text-center" style={{ color: 'rgba(229,229,229,0.4)' }}>
-            © {year} Giridhar Shyam Samsani · Built with React + Three.js
-          </p>
+          {/* Navigation */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3.5">
+              Navigation
+            </h3>
+            <ul className="space-y-2 text-sm text-[#7F889B]">
+              {[
+                { label: 'Home', href: '#home' },
+                { label: 'About', href: '#about' },
+                { label: 'Projects', href: '#projects' },
+                { label: 'Experience', href: '#experience' },
+                { label: 'Contact', href: '#contact' },
+              ].map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="hover:text-[#EEF1F7] transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          {/* Right: links */}
+          {/* Contact */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3.5">
+              Contact
+            </h3>
+            <ul className="space-y-2 text-sm text-[#7F889B]">
+              <li>
+                <a href="mailto:giridharsyamsamsani@gmail.com" className="hover:text-[#EEF1F7] transition-colors break-all">
+                  giridharsyamsamsani@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+919705384535" className="hover:text-[#EEF1F7] transition-colors">
+                  +91 9705384535
+                </a>
+              </li>
+              <li>Amalapuram, Andhra Pradesh</li>
+            </ul>
+          </div>
+
+          {/* Social & Legal */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3.5">
+              Connect
+            </h3>
+            <ul className="space-y-2 text-sm text-[#7F889B]">
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/giridharshyam/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#EEF1F7] transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/GiridharShyam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#EEF1F7] transition-colors"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://giridharshyam.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#EEF1F7] transition-colors"
+                >
+                  Portfolio
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7F889B]">
+          <p>© {year} Giridhar Shyam Samsani. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            {[
-              { label: 'GitHub', href: 'https://github.com/GiridharShyam' },
-              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/giridharshyam/' },
-            ].map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-mono transition-colors duration-200"
-                style={{ color: 'rgba(229,229,229,0.45)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#b7b7b7'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(229,229,229,0.45)'; }}
-              >
-                {label}
-              </a>
-            ))}
+            <a href="#privacy-placeholder" className="hover:text-[#EEF1F7] transition-colors" title="Placeholder — link Privacy Policy here">
+              Privacy Policy
+            </a>
+            <a href="#terms-placeholder" className="hover:text-[#EEF1F7] transition-colors" title="Placeholder — link Terms of Use here">
+              Terms
+            </a>
           </div>
         </div>
       </div>

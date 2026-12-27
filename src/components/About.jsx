@@ -1,5 +1,7 @@
-import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
+import TiltSurface from './TiltSurface';
 import SkillGraph from './3d/SkillGraph';
 
 const SKILL_CATEGORIES = [
@@ -29,272 +31,184 @@ const SKILL_CATEGORIES = [
   },
 ];
 
-const STATS = [
-  { value: 'AI & Agents', sub: 'LLMs · Multi-Agent · RAG', color: '#727272' },
-  { value: 'Full-Stack', sub: 'React · FastAPI · Node.js', color: '#a0a0a0' },
-  { value: '8.00 / 10', sub: 'CGPA · KIET (2023–2027)', color: '#727272' },
-  { value: '10+', sub: 'College & Unstop Hackathons', color: '#a0a0a0' },
+const SUMMARY_STATS = [
+  { value: '8.00 / 10', label: 'CGPA at KIET (2023–2027)' },
+  { value: '3', label: 'Product & AI Internships' },
+  { value: '10+', label: 'College & Unstop Hackathons' },
+  { value: '6', label: 'Verified Certifications' },
 ];
 
-/* ── 3D Orbital Skill Ring ─────────────────────────────── */
-function OrbitRing({ skills, radius = 160, speed = 20, reverse = false }) {
-  const count = skills.length;
-  return (
-    <div
-      className="absolute inset-0 flex items-center justify-center pointer-events-none"
-      style={{ transformStyle: 'preserve-3d' }}
-    >
-      <div
-        style={{
-          position: 'relative',
-          width: radius * 2,
-          height: radius * 2,
-          transformStyle: 'preserve-3d',
-          animation: `${reverse ? 'orbit-spin-reverse' : 'orbit-spin'} ${speed}s linear infinite`,
-        }}
-      >
-        {skills.map((skill, i) => {
-          const angle = (i / count) * 360;
-          const rad = (angle * Math.PI) / 180;
-          const x = Math.cos(rad) * radius;
-          const y = Math.sin(rad) * radius * 0.35;
-          return (
-            <div
-              key={skill}
-              style={{
-                position: 'absolute',
-                left: '50%',
-                top: '50%',
-                transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
-                animation: `${reverse ? 'orbit-spin' : 'orbit-spin-reverse'} ${speed}s linear infinite`,
-              }}
-            >
-              <span
-                className="px-2.5 py-1 rounded-full font-mono whitespace-nowrap text-[10px] font-medium pointer-events-auto cursor-default"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(39,39,39,0.7), rgba(20,20,20,0.85))',
-                  border: '1px solid rgba(114,114,114,0.25)',
-                  color: 'rgba(255,255,255,0.9)',
-                  boxShadow: '0 0 10px rgba(114,114,114,0.1)',
-                  backdropFilter: 'blur(10px)',
-                }}
-              >
-                {skill}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 export default function About() {
+  const [showSkills, setShowSkills] = useState(false);
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const graphY = useTransform(scrollYProgress, [0, 1], ['8%', '-8%']);
+
   return (
-    <section id="about" className="relative py-24 md:py-36 px-6 md:px-12 overflow-hidden">
-
-      {/* Section background glow */}
-      <div className="absolute inset-0 pointer-events-none" style={{
-        background: 'radial-gradient(ellipse 70% 60% at 10% 50%, rgba(39,39,39,0.15) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 90% 60%, rgba(114,114,114,0.06) 0%, transparent 50%)',
-      }} />
-
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative py-24 md:py-32 px-6 md:px-12 overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto">
-
-        {/* Section Label */}
+        {/* Chapter Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-          className="mb-16 md:mb-24"
+          transition={{ duration: 0.65 }}
+          className="mb-14 md:mb-18"
         >
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-px flex-1 max-w-[40px]" style={{ background: 'linear-gradient(to right, transparent, rgba(114,114,114,0.6))' }} />
-            <span className="font-mono text-xs tracking-[0.25em] uppercase text-neutral-400/70">01 — About</span>
-          </div>
-          <h2
-            className="text-4xl md:text-6xl font-extrabold leading-tight"
-            style={{ fontFamily: 'Space Grotesk, sans-serif' }}
-          >
-            <span className="text-white">Who I </span>
-            <span style={{
-              background: 'linear-gradient(135deg, #727272 0%, #727272 40%, #727272 100%)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-            }}>
-              Am
-            </span>
+          <span className="chapter-label mb-4">Chapter 02 — Profile</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EEF1F7] leading-tight">
+            Turning complex ideas into{' '}
+            <span className="text-[#B8C0D0]">working products.</span>
           </h2>
         </motion.div>
 
-        {/* Grid: Text + Orbit Ring */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20">
-
-          {/* LEFT: Bio text */}
+        {/* Main Split: Summary + Education | Interactive 3D Graph */}
+        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-center mb-14">
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
+            className="space-y-6"
           >
-            <div className="space-y-6">
-              <div
-                className="pl-5 border-l-2"
-                style={{ borderColor: 'rgba(114,114,114,0.5)' }}
-              >
-                <p className="text-lg md:text-xl leading-relaxed font-medium" style={{ color: 'rgba(234,234,234,0.9)' }}>
-                  I'm <span className="font-bold" style={{ color: '#b7b7b7' }}>Giridhar Shyam Samsani</span> — an AI Engineer and B.Tech Computer Science and Engineering (AI and Machine Learning) student, graduating in 2027.
-                </p>
-              </div>
-              <p className="text-base md:text-lg leading-relaxed" style={{ color: 'rgba(229,229,229,0.85)' }}>
-                I have internship experience building multi-agent, Generative AI and full-stack products end to end, including cloud deployment. Skilled in Python, TypeScript, React, FastAPI, Node.js, PostgreSQL and Google Agent Development Kit.
-              </p>
+            <p className="text-base md:text-lg leading-relaxed text-[#EEF1F7]/90">
+              I'm <strong className="font-semibold text-[#EEF1F7]">Giridhar Shyam Samsani</strong>, a B.Tech Computer Science and Engineering (AI & Machine Learning) student graduating in 2027.
+            </p>
+            <p className="text-base leading-relaxed text-[#B8C0D0]">
+              Across my internships, I've built multi-agent, Generative AI, and full-stack products end to end—including cloud deployment. My core strengths span Python, TypeScript, React, FastAPI, Node.js, PostgreSQL, and Google Agent Development Kit.
+            </p>
 
-              {/* Education Card */}
-              <div
-                className="p-5 rounded-2xl"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(39,39,39,0.35), rgba(11,11,11,0.75))',
-                  border: '1px solid rgba(114,114,114,0.18)',
-                }}
-              >
-                <div className="text-[10px] font-mono uppercase tracking-[0.2em] mb-2" style={{ color: 'rgba(229,229,229,0.55)' }}>
-                  Education
-                </div>
-                <h3 className="text-base md:text-lg font-bold text-white leading-snug">
-                  B.Tech, Computer Science and Engineering (Artificial Intelligence and Machine Learning)
-                </h3>
-                <p className="text-sm mt-1" style={{ color: 'rgba(229,229,229,0.8)' }}>
-                  Kakinada Institute of Engineering and Technology (KIET)
-                </p>
-                <div className="flex flex-wrap items-center gap-3 mt-3 text-xs font-mono" style={{ color: 'rgba(229,229,229,0.65)' }}>
-                  <span className="px-2.5 py-1 rounded-full" style={{ background: 'rgba(114,114,114,0.14)', border: '1px solid rgba(114,114,114,0.28)' }}>
-                    2023–2027
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full" style={{ background: 'rgba(114,114,114,0.14)', border: '1px solid rgba(114,114,114,0.28)' }}>
-                    CGPA: 8.00/10
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick facts */}
-            <div className="grid grid-cols-3 gap-4 mt-8">
-              {[
-                { num: '3', label: 'Internships' },
-                { num: '10+', label: 'Hackathons' },
-                { num: '6', label: 'Certifications' },
-              ].map(({ num, label }) => (
+            {/* Curved Education Card */}
+            <TiltSurface maxTilt={5} lift={3} className="surface-panel p-6">
+              <div className="flex items-start gap-4">
                 <div
-                  key={label}
-                  className="text-center py-4 rounded-xl"
+                  className="w-11 h-11 flex items-center justify-center flex-shrink-0"
                   style={{
-                    background: 'linear-gradient(135deg, rgba(39,39,39,0.35), rgba(11,11,11,0.7))',
-                    border: '1px solid rgba(114,114,114,0.15)',
+                    borderRadius: 'var(--radius-sm)',
+                    background: 'rgba(238, 241, 247, 0.08)',
+                    border: '1px solid var(--line-strong)',
+                    color: 'var(--ink)',
                   }}
                 >
-                  <div className="text-2xl font-black" style={{
-                    background: 'linear-gradient(135deg, #727272, #727272)',
-                    WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                  }}>{num}</div>
-                  <div className="text-[11px] font-mono uppercase tracking-widest mt-1" style={{ color: 'rgba(229,229,229,0.7)' }}>{label}</div>
+                  <GraduationCap className="w-5 h-5" />
                 </div>
-              ))}
+                <div className="min-w-0">
+                  <div className="text-xs font-medium uppercase tracking-widest text-[#7F889B] mb-1">
+                    Education
+                  </div>
+                  <h3 className="text-base md:text-lg font-semibold text-[#EEF1F7] leading-snug">
+                    B.Tech, Computer Science and Engineering (AI & Machine Learning)
+                  </h3>
+                  <p className="text-sm text-[#B8C0D0] mt-1">
+                    Kakinada Institute of Engineering and Technology (KIET)
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-3">
+                    <span className="surface-chip px-3 py-1 text-xs font-medium">2023–2027</span>
+                    <span className="surface-chip px-3 py-1 text-xs font-medium">CGPA: 8.00/10</span>
+                  </div>
+                </div>
+              </div>
+            </TiltSurface>
+
+            {/* Progressive disclosure trigger for full Technical Skills */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => setShowSkills((prev) => !prev)}
+                aria-expanded={showSkills}
+                className="btn-secondary"
+              >
+                {showSkills ? 'Hide Technical Skills' : 'View All Technical Skills'}
+                {showSkills ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
             </div>
           </motion.div>
 
-          {/* RIGHT: Infinite Skill Loop Marquee */}
+          {/* Right: 3D Interactive Sphere */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            style={{ y: graphY }}
+            initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.9 }}
-            className="flex flex-col items-center justify-center relative w-full h-full min-h-[360px]"
+            transition={{ duration: 0.75 }}
+            className="surface-panel p-4 md:p-6"
           >
+            <div className="flex items-center justify-between px-2 pb-2">
+              <span className="text-xs font-medium uppercase tracking-widest text-[#7F889B]">
+                Interactive Skill Sphere
+              </span>
+              <span className="text-xs text-[#7F889B]">Drag or hover</span>
+            </div>
             <SkillGraph />
           </motion.div>
         </div>
 
-        {/* Technical Skills Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7 }}
-          className="mb-14"
-        >
-          <h3 className="font-mono text-sm tracking-[0.2em] uppercase mb-6 flex items-center gap-3" style={{ color: 'rgba(229,229,229,0.7)' }}>
-            <span style={{ color: '#727272' }}>/</span> Technical Skills
-          </h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SKILL_CATEGORIES.map(({ category, items }) => (
-              <div
-                key={category}
-                className="p-5 rounded-2xl transition-all duration-300"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(20,20,20,0.85), rgba(11,11,11,0.92))',
-                  border: '1px solid rgba(114,114,114,0.14)',
-                }}
-              >
-                <div className="text-xs font-mono uppercase tracking-widest mb-3" style={{ color: '#b7b7b7' }}>
-                  {category}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-lg font-mono text-[11px]"
-                      style={{
-                        background: 'rgba(39,39,39,0.45)',
-                        border: '1px solid rgba(114,114,114,0.18)',
-                        color: 'rgba(229,229,229,0.85)',
-                      }}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Bottom: Stat Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {STATS.map(({ value, sub, color }, i) => (
+        {/* Expandable Technical Skills Panel */}
+        <AnimatePresence initial={false}>
+          {showSkills && (
             <motion.div
-              key={value}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="group p-6 rounded-2xl text-center cursor-default transition-all duration-300"
-              style={{
-                background: 'linear-gradient(135deg, rgba(20,20,20,0.8), rgba(11,11,11,0.9))',
-                border: '1px solid rgba(114,114,114,0.1)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = `${color}40`;
-                e.currentTarget.style.boxShadow = `0 0 30px ${color}20`;
-                e.currentTarget.style.transform = 'translateY(-4px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(114,114,114,0.1)';
-                e.currentTarget.style.boxShadow = 'none';
-                e.currentTarget.style.transform = '';
-              }}
+              key="skills-panel"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden mb-14"
             >
-              <div
-                className="text-2xl md:text-3xl font-black mb-2 transition-all duration-300"
-                style={{
-                  background: `linear-gradient(135deg, ${color}, ${color}aa)`,
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-                }}
-              >
-                {value}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                {SKILL_CATEGORIES.map(({ category, items }) => (
+                  <TiltSurface
+                    key={category}
+                    maxTilt={4}
+                    lift={2}
+                    className="surface-panel p-5"
+                    style={{ borderRadius: 'var(--radius-md)' }}
+                  >
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3">
+                      {category}
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-1 text-xs text-[#B8C0D0]"
+                          style={{
+                            borderRadius: 'var(--radius-sm)',
+                            background: 'rgba(238, 241, 247, 0.05)',
+                            border: '1px solid var(--line)',
+                          }}
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </TiltSurface>
+                ))}
               </div>
-              <div className="text-[10px] md:text-xs font-mono uppercase tracking-widest" style={{ color: 'rgba(229,229,229,0.6)' }}>
-                {sub}
-              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Clean Real-Fact Summary Strip */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {SUMMARY_STATS.map(({ value, label }, i) => (
+            <motion.div
+              key={label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.08, duration: 0.55 }}
+            >
+              <TiltSurface maxTilt={5} lift={3} className="surface-panel p-6 text-center h-full">
+                <div className="text-2xl md:text-3xl font-bold text-[#EEF1F7]">{value}</div>
+                <div className="text-xs text-[#7F889B] mt-1.5 leading-snug">{label}</div>
+              </TiltSurface>
             </motion.div>
           ))}
         </div>

@@ -1,422 +1,276 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  /* ── Core Backgrounds (Navy-Black Cosmos) ── */
-  --color-bg:        #000000;
-  --color-bg2:       #000000;
-  --color-bg3:       #171717;
-  --color-navy:      #171717;
-  --color-navy-mid:  #171717;
-  --color-navy-light:#727272;
+  /* ── Strict 3-Color Palette ──────────────────────────────────
+     1. Obsidian (base background & layered dark surfaces)
+     2. Alabaster / Slate (ink, structure, subtle borders)
+     3. Electric Cobalt (RESERVED EXCLUSIVELY for buttons/CTAs)
+  ──────────────────────────────────────────────────────────── */
+  --color-bg:           #0A0B0E;
+  --color-bg-elevated:  #12141A;
+  --color-bg-card:      #171A22;
+  --color-bg-soft:      #1E222D;
 
-  /* ── Accent Colors ── */
-  --color-accent:      #727272;
-  --color-accent-cyan: #727272;
-  --color-accent-violet: #171717;
-  --color-accent-gold:   #727272;
-  --color-accent-dim:  #727272;
+  --color-ink:          #EEF1F7;
+  --color-ink-mid:      #B8C0D0;
+  --color-ink-dim:      #7F889B;
+  --color-line:         rgba(238, 241, 247, 0.10);
+  --color-line-strong:  rgba(238, 241, 247, 0.18);
 
-  /* ── Glow Colors ── */
-  --color-glow-blue:   rgba(114,114,114,0.35);
-  --color-glow-cyan:   rgba(114,114,114,0.3);
-  --color-glow-violet: rgba(23,23,23,0.3);
-  --color-glow-navy:   rgba(23,23,23,0.6);
+  /* Reserved ONLY for buttons / primary CTAs */
+  --color-action:       #5B7CFA;
+  --color-action-hover: #7390FF;
+  --color-action-press: #4666E8;
 
-  /* ── Text ── */
-  --color-txt:     #ffffff;
-  --color-txt-mid: #e7e7e7;
-  --color-txt-dim: #a0a0a0;
+  /* ── Consistent Curved Radius Scale ───────────────────────── */
+  --radius-sm:   12px;
+  --radius-md:   18px;
+  --radius-lg:   28px;
+  --radius-xl:   36px;
+  --radius-pill: 9999px;
 
-  /* ── Fonts ── */
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Outfit', sans-serif;
+  /* ── Typography (Max 2 families) ──────────────────────────── */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans:    'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
-/* ════════════════════════════════════════
-   BASE RESET & HTML
-═══════════════════════════════════════ */
+:root {
+  --bg:           #0A0B0E;
+  --bg-elevated:  #12141A;
+  --bg-card:      #171A22;
+  --bg-soft:      #1E222D;
+
+  --ink:          #EEF1F7;
+  --ink-mid:      #B8C0D0;
+  --ink-dim:      #7F889B;
+  --line:         rgba(238, 241, 247, 0.10);
+  --line-strong:  rgba(238, 241, 247, 0.18);
+
+  --action:       #5B7CFA;
+  --action-hover: #7390FF;
+  --action-press: #4666E8;
+
+  --radius-sm:    12px;
+  --radius-md:    18px;
+  --radius-lg:    28px;
+  --radius-xl:    36px;
+  --radius-pill:  9999px;
+
+  --shadow-soft:  0 18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(238, 241, 247, 0.06);
+  --shadow-deep:  0 30px 80px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(238, 241, 247, 0.08);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  font-size: 110%; /* Makes text bigger globally */
+  font-size: 100%;
   overflow-x: clip;
   max-width: 100%;
+  background: var(--bg);
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-txt);
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(238, 241, 247, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 35%, rgba(238, 241, 247, 0.035) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 15% 75%, rgba(238, 241, 247, 0.03) 0%, transparent 65%),
+    var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: clip;
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Subtle grid pattern */
-  background-image:
-    radial-gradient(circle at 20% 50%, rgba(23,23,23,0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(114,114,114,0.08) 0%, transparent 40%),
-    linear-gradient(rgba(114,114,114,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(114,114,114,0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
-#root { width: 100%; min-height: 100vh; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
 
-/* ════════════════════════════════════════
-   SELECTION
-═══════════════════════════════════════ */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Override utility mono usage to stay strictly within 2 font families */
+.font-mono {
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+}
+
 ::selection {
-  background: rgba(114,114,114,0.4);
-  color: #fff;
+  background: rgba(238, 241, 247, 0.2);
+  color: var(--ink);
 }
 
-/* ════════════════════════════════════════
-   CUSTOM SCROLLBAR
-═══════════════════════════════════════ */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--color-bg); }
+/* Accessible focus rings using alabaster shade (no extra hues) */
+:focus-visible {
+  outline: 2px solid var(--ink-mid);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Custom sleek curved scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--color-navy), var(--color-accent));
-  border-radius: 4px;
+  background: var(--bg-soft);
+  border: 2px solid var(--bg);
+  border-radius: var(--radius-pill);
 }
-::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
-
-/* ════════════════════════════════════════
-   GLASS PANEL UTILITIES
-═══════════════════════════════════════ */
-.glass {
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(114,114,114,0.15);
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(238, 241, 247, 0.26);
 }
 
-.glass-navy {
-  background: linear-gradient(135deg, rgba(23,23,23,0.4) 0%, rgba(0,0,0,0.8) 100%);
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
-  border: 1px solid rgba(114,114,114,0.2);
-}
-
-.glass-card {
-  background: linear-gradient(135deg,
-    rgba(23,23,23,0.95) 0%,
-    rgba(23,23,23,0.2) 50%,
-    rgba(0,0,0,0.95) 100%);
+/* Reusable layered 3D surfaces */
+.surface-panel {
+  background: linear-gradient(155deg, rgba(28, 32, 43, 0.92), rgba(18, 20, 26, 0.96));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(114,114,114,0.12);
+  -webkit-backdrop-filter: blur(20px);
 }
 
-/* ════════════════════════════════════════
-   NEON GLOW UTILITIES
-═══════════════════════════════════════ */
-.neon-blue {
-  box-shadow: 0 0 20px rgba(114,114,114,0.4), 0 0 60px rgba(114,114,114,0.2);
-}
-.neon-cyan {
-  box-shadow: 0 0 20px rgba(114,114,114,0.4), 0 0 60px rgba(114,114,114,0.2);
-}
-.neon-text-blue {
-  text-shadow: 0 0 20px rgba(114,114,114,0.8), 0 0 40px rgba(114,114,114,0.4);
+.surface-elevated {
+  background: linear-gradient(155deg, rgba(31, 36, 48, 0.94), rgba(16, 18, 24, 0.98));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-deep);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
-/* ════════════════════════════════════════
-   HOLOGRAPHIC BORDER ANIMATION
-═══════════════════════════════════════ */
-.holo-border {
-  position: relative;
-  isolation: isolate;
-}
-.holo-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(114,114,114,0.6),
-    rgba(114,114,114,0.4),
-    rgba(23,23,23,0.6),
-    rgba(114,114,114,0.3)
-  );
-  background-size: 300% 300%;
-  animation: holo-shift 4s ease infinite;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.holo-border:hover::before {
-  opacity: 1;
+.surface-chip {
+  background: rgba(238, 241, 247, 0.06);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--ink-mid);
 }
 
-@keyframes holo-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* Primary action button — the ONLY element using --action cobalt */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--action);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.925rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-/* ════════════════════════════════════════
-   FOIL / SHIMMER EFFECT ON CARDS
-═══════════════════════════════════════ */
-.foil-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-.foil-shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(114,114,114,0.08) 50%,
-    rgba(114,114,114,0.06) 55%,
-    transparent 65%
-  );
-  background-size: 200% 200%;
-  animation: shimmer-move 3s linear infinite;
-  pointer-events: none;
-}
-@keyframes shimmer-move {
-  0%   { background-position: 200% center; }
-  100% { background-position: -200% center; }
+.btn-primary:hover {
+  background: var(--action-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-/* ════════════════════════════════════════
-   ORBIT ANIMATION (Skill Ring)
-═══════════════════════════════════════ */
-@keyframes orbit-spin {
-  from { transform: rotateY(0deg); }
-  to   { transform: rotateY(360deg); }
+.btn-primary:active {
+  background: var(--action-press);
+  transform: translateY(0px) scale(0.98);
 }
 
-@keyframes orbit-spin-reverse {
-  from { transform: rotateY(360deg); }
-  to   { transform: rotateY(0deg); }
+/* Secondary button — calm alabaster/slate shades only */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(238, 241, 247, 0.06);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.925rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
 }
 
-/* ── Spin (for loading screen ring) ── */
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+.btn-secondary:hover {
+  background: rgba(238, 241, 247, 0.12);
+  border-color: rgba(238, 241, 247, 0.28);
+  transform: translateY(-2px);
 }
 
-/* ── 2D orbit rings on avatar ── */
-@keyframes orbit-cw {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+.btn-secondary:active {
+  transform: translateY(0px) scale(0.98);
 }
 
-@keyframes orbit-ccw {
-  from { transform: rotate(360deg); }
-  to   { transform: rotate(0deg); }
-}
-
-/* ── HUD scan line on avatar photo ── */
-@keyframes hud-scan {
-  0%   { top: -40%; opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { top: 140%; opacity: 0; }
-}
-
-/* ════════════════════════════════════════
-   FLOAT BOB ANIMATION
-═══════════════════════════════════════ */
-@keyframes float-bob {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33%       { transform: translateY(-12px) rotate(1deg); }
-  66%       { transform: translateY(-6px) rotate(-0.5deg); }
-}
-
-@keyframes float-bob-slow {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-18px); }
-}
-
-/* ════════════════════════════════════════
-   PULSE GLOW
-═══════════════════════════════════════ */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 10px rgba(114,114,114,0.3), 0 0 20px rgba(114,114,114,0.1); }
-  50%       { box-shadow: 0 0 25px rgba(114,114,114,0.6), 0 0 50px rgba(114,114,114,0.3); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 10px rgba(114,114,114,0.3), 0 0 20px rgba(114,114,114,0.1); }
-  50%       { box-shadow: 0 0 25px rgba(114,114,114,0.6), 0 0 50px rgba(114,114,114,0.3); }
-}
-
-/* ════════════════════════════════════════
-   SCAN LINE EFFECT
-═══════════════════════════════════════ */
-@keyframes scanline {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-.scanline-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    transparent 50%,
-    rgba(114,114,114,0.03) 50%
-  );
-  background-size: 100% 4px;
-  pointer-events: none;
-  animation: none;
-}
-
-/* ════════════════════════════════════════
-   TYPEWRITER CURSOR
-═══════════════════════════════════════ */
-@keyframes blink-cursor {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-.cursor-blink::after {
-  content: '|';
-  color: var(--color-accent-cyan);
-  animation: blink-cursor 1s step-end infinite;
-  margin-left: 2px;
-}
-
-/* ════════════════════════════════════════
-   3D CARD TILT (CSS fallback)
-═══════════════════════════════════════ */
-.card-3d {
-  transform-style: preserve-3d;
-  transition: transform 0.1s ease-out;
-}
-.card-3d-inner {
-  transform-style: preserve-3d;
-}
-.card-depth-1 { transform: translateZ(4px); }
-.card-depth-2 { transform: translateZ(8px); }
-.card-depth-3 { transform: translateZ(16px); }
-
-/* ════════════════════════════════════════
-   TIMELINE NODE
-═══════════════════════════════════════ */
-@keyframes node-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(114,114,114,0.5); }
-  50%       { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(114,114,114,0); }
-}
-
-/* ════════════════════════════════════════
-   GRADIENT TEXT UTILITY
-═══════════════════════════════════════ */
-.gradient-text-blue {
-  background: linear-gradient(135deg, #727272 0%, #727272 50%, #171717 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-navy {
-  background: linear-gradient(135deg, #727272 0%, #727272 50%, #727272 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ════════════════════════════════════════
-   CIRCUIT BOARD PATTERN
-═══════════════════════════════════════ */
-.circuit-bg {
-  background-image:
-    linear-gradient(rgba(114,114,114,0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(114,114,114,0.06) 1px, transparent 1px),
-    linear-gradient(rgba(114,114,114,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(114,114,114,0.03) 1px, transparent 1px);
-  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
-  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
-}
-
-/* ════════════════════════════════════════
-   SECTION TRANSITIONS
-═══════════════════════════════════════ */
+/* Soft horizontal chapter divider */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg,
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
     transparent,
-    rgba(114,114,114,0.3) 20%,
-    rgba(114,114,114,0.5) 50%,
-    rgba(114,114,114,0.3) 80%,
+    rgba(238, 241, 247, 0.14) 22%,
+    rgba(238, 241, 247, 0.22) 50%,
+    rgba(238, 241, 247, 0.14) 78%,
     transparent
   );
 }
 
-/* ════════════════════════════════════════
-   RESPONSIVE — reduce motion on mobile
-═══════════════════════════════════════ */
+/* Smooth chapter label */
+.chapter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.chapter-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+}
+
+/* Subtle keyframes */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.65; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* ════════════════════════════════════════
-   LOADING SCREEN
-═══════════════════════════════════════ */
-.loader-ring {
-  animation: spin 4s linear infinite;
-}
-
-/* ════════════════════════════════════════
-   MAGNETIC CARD GLOW (on project cards)
-═══════════════════════════════════════ */
-.magnetic-card {
-  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
-}
-.magnetic-card:hover {
-  box-shadow: 0 20px 60px rgba(114,114,114,0.2), 0 0 0 1px rgba(114,114,114,0.15);
-}
-
-/* ════════════════════════════════════════
-   TEXT GRADIENT ANIMATION
-═══════════════════════════════════════ */
-@keyframes gradient-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.animated-gradient-text {
-  background-size: 200% 200%;
-  animation: gradient-shift 4s ease infinite;
-}
-
-/* ════════════════════════════════════════
-   SECTION ENTRY ANIMATIONS (GSAP targets)
-═══════════════════════════════════════ */
-.gsap-fade-up {
-  opacity: 0;
-  transform: translateY(40px);
-}
-
-/* ════════════════════════════════════════
-   ACHIEVEMENT CARD TROPHY GLOW
-═══════════════════════════════════════ */
-@keyframes trophy-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(114,114,114,0.5)); }
-  50%       { filter: drop-shadow(0 0 14px rgba(114,114,114,0.9)); }
-}
-.trophy-icon {
-  animation: trophy-glow 2.5s ease-in-out infinite;
-}
-
-/* ════════════════════════════════════════
-   3D HERO SCENE CONTAINER GLOW
-═══════════════════════════════════════ */
-.hero-scene-glow {
-  filter: drop-shadow(0 0 40px rgba(114,114,114,0.3));
 }
