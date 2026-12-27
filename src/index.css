@@ -3,26 +3,26 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Strict 3-Color Palette ──────────────────────────────────
-     1. Obsidian (base background & layered dark surfaces)
-     2. Alabaster / Slate (ink, structure, subtle borders)
-     3. Electric Cobalt (RESERVED EXCLUSIVELY for buttons/CTAs)
+  /* ── Strict 3-Color Light Palette ────────────────────────────
+     1. Soft Porcelain (airy background & crisp elevated surfaces)
+     2. Deep Slate Ink (high-contrast typography & structure)
+     3. Royal Cobalt (RESERVED EXCLUSIVELY for primary buttons)
   ──────────────────────────────────────────────────────────── */
-  --color-bg:           #0A0B0E;
-  --color-bg-elevated:  #12141A;
-  --color-bg-card:      #171A22;
-  --color-bg-soft:      #1E222D;
+  --color-bg:           #F5F7FA;
+  --color-bg-elevated:  #FFFFFF;
+  --color-bg-card:      #FFFFFF;
+  --color-bg-soft:      #ECEFF5;
 
-  --color-ink:          #EEF1F7;
-  --color-ink-mid:      #B8C0D0;
-  --color-ink-dim:      #7F889B;
-  --color-line:         rgba(238, 241, 247, 0.10);
-  --color-line-strong:  rgba(238, 241, 247, 0.18);
+  --color-ink:          #141923;
+  --color-ink-mid:      #3B4457;
+  --color-ink-dim:      #647087;
+  --color-line:         rgba(20, 25, 35, 0.09);
+  --color-line-strong:  rgba(20, 25, 35, 0.16);
 
   /* Reserved ONLY for buttons / primary CTAs */
-  --color-action:       #5B7CFA;
-  --color-action-hover: #7390FF;
-  --color-action-press: #4666E8;
+  --color-action:       #2F5BEA;
+  --color-action-hover: #234AD0;
+  --color-action-press: #1B3CB0;
 
   /* ── Consistent Curved Radius Scale ───────────────────────── */
   --radius-sm:   12px;
@@ -37,20 +37,20 @@
 }
 
 :root {
-  --bg:           #0A0B0E;
-  --bg-elevated:  #12141A;
-  --bg-card:      #171A22;
-  --bg-soft:      #1E222D;
+  --bg:           #F5F7FA;
+  --bg-elevated:  #FFFFFF;
+  --bg-card:      #FFFFFF;
+  --bg-soft:      #ECEFF5;
 
-  --ink:          #EEF1F7;
-  --ink-mid:      #B8C0D0;
-  --ink-dim:      #7F889B;
-  --line:         rgba(238, 241, 247, 0.10);
-  --line-strong:  rgba(238, 241, 247, 0.18);
+  --ink:          #141923;
+  --ink-mid:      #3B4457;
+  --ink-dim:      #647087;
+  --line:         rgba(20, 25, 35, 0.09);
+  --line-strong:  rgba(20, 25, 35, 0.16);
 
-  --action:       #5B7CFA;
-  --action-hover: #7390FF;
-  --action-press: #4666E8;
+  --action:       #2F5BEA;
+  --action-hover: #234AD0;
+  --action-press: #1B3CB0;
 
   --radius-sm:    12px;
   --radius-md:    18px;
@@ -58,8 +58,8 @@
   --radius-xl:    36px;
   --radius-pill:  9999px;
 
-  --shadow-soft:  0 18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(238, 241, 247, 0.06);
-  --shadow-deep:  0 30px 80px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(238, 241, 247, 0.08);
+  --shadow-soft:  0 14px 36px rgba(20, 25, 35, 0.06), 0 2px 8px rgba(20, 25, 35, 0.04);
+  --shadow-deep:  0 28px 70px rgba(20, 25, 35, 0.11), 0 6px 20px rgba(20, 25, 35, 0.05);
 }
 
 *, *::before, *::after {
@@ -76,9 +76,9 @@ html {
 
 body {
   background:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(238, 241, 247, 0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 50% at 85% 35%, rgba(238, 241, 247, 0.035) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 45% at 15% 75%, rgba(238, 241, 247, 0.03) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgba(20, 25, 35, 0.045) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 50% at 88% 32%, rgba(20, 25, 35, 0.03) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 12% 76%, rgba(20, 25, 35, 0.025) 0%, transparent 65%),
     var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -98,57 +98,51 @@ h1, h2, h3, h4, h5, h6 {
   min-height: 100vh;
 }
 
-/* Override utility mono usage to stay strictly within 2 font families */
 .font-mono {
   font-family: var(--font-sans);
   letter-spacing: 0.06em;
 }
 
 ::selection {
-  background: rgba(238, 241, 247, 0.2);
+  background: rgba(20, 25, 35, 0.14);
   color: var(--ink);
 }
 
-/* Accessible focus rings using alabaster shade (no extra hues) */
 :focus-visible {
   outline: 2px solid var(--ink-mid);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
-/* Custom sleek curved scrollbar */
+/* Curved light scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-soft);
+  background: rgba(20, 25, 35, 0.18);
   border: 2px solid var(--bg);
   border-radius: var(--radius-pill);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(238, 241, 247, 0.26);
+  background: rgba(20, 25, 35, 0.32);
 }
 
 /* Reusable layered 3D surfaces */
 .surface-panel {
-  background: linear-gradient(155deg, rgba(28, 32, 43, 0.92), rgba(18, 20, 26, 0.96));
+  background: linear-gradient(160deg, #FFFFFF, #FAFBFD);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 
 .surface-elevated {
-  background: linear-gradient(155deg, rgba(31, 36, 48, 0.94), rgba(16, 18, 24, 0.98));
+  background: linear-gradient(160deg, #FFFFFF, #F8FAFC);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-deep);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
 }
 
 .surface-chip {
-  background: rgba(238, 241, 247, 0.06);
+  background: var(--bg-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   color: var(--ink-mid);
@@ -167,8 +161,8 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.925rem;
   padding: 0.85rem 1.55rem;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 26px rgba(47, 91, 234, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   cursor: pointer;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.22s ease;
 }
@@ -176,7 +170,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-primary:hover {
   background: var(--action-hover);
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 16px 32px rgba(47, 91, 234, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .btn-primary:active {
@@ -184,13 +178,13 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(0px) scale(0.98);
 }
 
-/* Secondary button — calm alabaster/slate shades only */
+/* Secondary button — calm porcelain/slate shades only */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: rgba(238, 241, 247, 0.06);
+  background: #FFFFFF;
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 600;
@@ -198,15 +192,16 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.85rem 1.55rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 6px 18px rgba(20, 25, 35, 0.05);
   cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .btn-secondary:hover {
-  background: rgba(238, 241, 247, 0.12);
-  border-color: rgba(238, 241, 247, 0.28);
+  background: var(--bg-soft);
+  border-color: rgba(20, 25, 35, 0.24);
   transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(20, 25, 35, 0.08);
 }
 
 .btn-secondary:active {
@@ -220,9 +215,9 @@ h1, h2, h3, h4, h5, h6 {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(238, 241, 247, 0.14) 22%,
-    rgba(238, 241, 247, 0.22) 50%,
-    rgba(238, 241, 247, 0.14) 78%,
+    rgba(20, 25, 35, 0.10) 22%,
+    rgba(20, 25, 35, 0.16) 50%,
+    rgba(20, 25, 35, 0.10) 78%,
     transparent
   );
 }
@@ -244,12 +239,11 @@ h1, h2, h3, h4, h5, h6 {
   width: 24px;
   height: 1px;
   border-radius: var(--radius-pill);
-  background: var(--line-strong);
+  background: rgba(20, 25, 35, 0.24);
 }
 
-/* Subtle keyframes */
 @keyframes pulse-soft {
-  0%, 100% { opacity: 0.65; transform: scale(1); }
+  0%, 100% { opacity: 0.6; transform: scale(1); }
   50%      { opacity: 1; transform: scale(1.12); }
 }
 
@@ -263,7 +257,6 @@ h1, h2, h3, h4, h5, h6 {
   50%      { opacity: 0; }
 }
 
-/* Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

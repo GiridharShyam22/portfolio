@@ -104,8 +104,8 @@ function PortraitCard({ imgSrc }) {
         className="absolute inset-3 -z-10"
         style={{
           borderRadius: 'var(--radius-xl)',
-          background: 'rgba(238, 241, 247, 0.04)',
-          border: '1px solid var(--line)',
+          background: '#E6EAF2',
+          border: '1px solid rgba(20, 25, 35, 0.08)',
           transform: 'translate(14px, 16px)',
         }}
       />
@@ -130,8 +130,8 @@ function PortraitCard({ imgSrc }) {
         {/* Gentle bottom vignette for floating caption readability */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-36 pointer-events-none"
-          style={{ background: 'linear-gradient(to top, rgba(10, 11, 14, 0.88), transparent)' }}
+          className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+          style={{ background: 'linear-gradient(to top, rgba(20, 25, 35, 0.42), transparent)' }}
         />
 
         {/* Specular cursor glare */}
@@ -147,22 +147,23 @@ function PortraitCard({ imgSrc }) {
           className="absolute left-4 right-4 bottom-4 px-4 py-3 flex items-center justify-between gap-3"
           style={{
             borderRadius: 'var(--radius-md)',
-            background: 'rgba(18, 20, 26, 0.82)',
-            border: '1px solid rgba(238, 241, 247, 0.14)',
+            background: 'rgba(255, 255, 255, 0.90)',
+            border: '1px solid rgba(20, 25, 35, 0.10)',
+            boxShadow: '0 8px 24px rgba(20, 25, 35, 0.12)',
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
           }}
         >
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-[#EEF1F7] truncate">Giridhar Shyam</div>
-            <div className="text-xs text-[#B8C0D0] flex items-center gap-1 mt-0.5">
+            <div className="text-sm font-semibold text-[#141923] truncate">Giridhar Shyam</div>
+            <div className="text-xs text-[#647087] flex items-center gap-1 mt-0.5">
               <MapPin className="w-3 h-3 flex-shrink-0" />
               <span className="truncate">Amalapuram, India</span>
             </div>
           </div>
           <span className="surface-chip px-3 py-1 text-[11px] font-medium flex items-center gap-1.5 flex-shrink-0">
             <span
-              className="w-1.5 h-1.5 rounded-full bg-[#EEF1F7]"
+              className="w-1.5 h-1.5 rounded-full bg-[#141923]"
               style={{ animation: 'pulse-soft 2.4s ease-in-out infinite' }}
             />
             2027 Grad
@@ -178,8 +179,8 @@ function PortraitCard({ imgSrc }) {
         className="absolute -top-4 -right-4 sm:-right-6 px-4 py-2.5 surface-panel"
         style={{ borderRadius: 'var(--radius-md)', animation: 'float-gentle 5s ease-in-out infinite' }}
       >
-        <div className="text-lg font-bold text-[#EEF1F7] leading-none">3</div>
-        <div className="text-[11px] text-[#7F889B] mt-1">Internships</div>
+        <div className="text-lg font-bold text-[#141923] leading-none">3</div>
+        <div className="text-[11px] text-[#647087] mt-1">Internships</div>
       </motion.div>
 
       <motion.div
@@ -189,8 +190,8 @@ function PortraitCard({ imgSrc }) {
         className="absolute top-1/2 -left-4 sm:-left-7 -translate-y-1/2 px-4 py-2.5 surface-panel"
         style={{ borderRadius: 'var(--radius-md)', animation: 'float-gentle 6s ease-in-out infinite 0.6s' }}
       >
-        <div className="text-lg font-bold text-[#EEF1F7] leading-none">10+</div>
-        <div className="text-[11px] text-[#7F889B] mt-1">Hackathons</div>
+        <div className="text-lg font-bold text-[#141923] leading-none">10+</div>
+        <div className="text-[11px] text-[#647087] mt-1">Hackathons</div>
       </motion.div>
     </div>
   );
@@ -207,7 +208,7 @@ export default function Hero() {
 
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
   const portraitY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.9], [0.55, 0.1]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.9], [0.22, 0.04]);
 
   return (
     <section
@@ -238,7 +239,7 @@ export default function Hero() {
           <div className="flex items-center gap-3 flex-wrap">
             <span className="surface-chip px-3.5 py-1.5 text-xs font-medium inline-flex items-center gap-2">
               <span
-                className="w-1.5 h-1.5 rounded-full bg-[#EEF1F7]"
+                className="w-1.5 h-1.5 rounded-full bg-[#141923]"
                 style={{ animation: 'pulse-soft 2.2s ease-in-out infinite' }}
               />
               Open to Opportunities
@@ -247,22 +248,22 @@ export default function Hero() {
           </div>
 
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold leading-[1.06] text-[#EEF1F7]"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold leading-[1.06] text-[#141923]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             Giridhar Shyam
-            <span className="block text-[#B8C0D0] mt-1">Samsani.</span>
+            <span className="block text-[#647087] mt-1">Samsani.</span>
           </h1>
 
-          <div className="h-7 flex items-center text-base md:text-lg font-medium text-[#B8C0D0]">
+          <div className="h-7 flex items-center text-base md:text-lg font-medium text-[#3B4457]">
             <span>{role}</span>
             <span
-              className="inline-block w-0.5 h-5 bg-[#EEF1F7] ml-1.5 rounded-full"
+              className="inline-block w-0.5 h-5 bg-[#141923] ml-1.5 rounded-full"
               style={{ animation: 'blink-cursor 1s step-end infinite' }}
             />
           </div>
 
-          <p className="text-base md:text-lg leading-relaxed max-w-xl text-[#B8C0D0]">
+          <p className="text-base md:text-lg leading-relaxed max-w-xl text-[#3B4457]">
             B.Tech CSE (AI & ML) student graduating in 2027, with internship experience building multi-agent, Generative AI, and full-stack products end to end, including cloud deployment.
           </p>
 
@@ -281,16 +282,16 @@ export default function Hero() {
                     className="w-9 h-9 flex items-center justify-center flex-shrink-0"
                     style={{
                       borderRadius: 'var(--radius-sm)',
-                      background: 'rgba(238, 241, 247, 0.07)',
-                      border: '1px solid var(--line)',
+                      background: '#ECEFF5',
+                      border: '1px solid rgba(20, 25, 35, 0.08)',
                       color: 'var(--ink)',
                     }}
                   >
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[#EEF1F7] leading-tight">{label}</div>
-                    <div className="text-xs text-[#7F889B] mt-1 leading-snug">{sub}</div>
+                    <div className="text-sm font-semibold text-[#141923] leading-tight">{label}</div>
+                    <div className="text-xs text-[#647087] mt-1 leading-snug">{sub}</div>
                   </div>
                 </div>
               </TiltSurface>

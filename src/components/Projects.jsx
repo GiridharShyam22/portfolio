@@ -46,10 +46,10 @@ function ProjectCard({ project, onOpen }) {
             <span className="surface-chip inline-block px-3 py-1 text-[11px] font-medium mb-3">
               {CATEGORY_LABELS[project.id] || 'Product'}
             </span>
-            <h3 className="text-2xl md:text-[1.65rem] font-bold text-[#EEF1F7] leading-tight">
+            <h3 className="text-2xl md:text-[1.65rem] font-bold text-[#141923] leading-tight">
               {project.title}
             </h3>
-            <p className="text-xs text-[#7F889B] mt-1.5">
+            <p className="text-xs text-[#647087] mt-1.5">
               {project.year} · {project.role}
             </p>
           </div>
@@ -61,10 +61,10 @@ function ProjectCard({ project, onOpen }) {
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               aria-label={`Open live site for ${project.title}`}
-              className="w-10 h-10 flex items-center justify-center rounded-full flex-shrink-0 transition-colors"
+              className="w-10 h-10 flex items-center justify-center rounded-full flex-shrink-0 transition-colors hover:bg-[#E4E9F2]"
               style={{
-                background: 'rgba(238, 241, 247, 0.07)',
-                border: '1px solid var(--line-strong)',
+                background: '#ECEFF5',
+                border: '1px solid rgba(20, 25, 35, 0.10)',
                 color: 'var(--ink)',
               }}
             >
@@ -73,21 +73,21 @@ function ProjectCard({ project, onOpen }) {
           )}
         </div>
 
-        <p className="text-sm md:text-base leading-relaxed text-[#B8C0D0] flex-1 mb-6">
+        <p className="text-sm md:text-base leading-relaxed text-[#3B4457] flex-1 mb-6">
           {project.description}
         </p>
 
         {/* Bottom row: calm chips + clear button */}
-        <div className="flex items-center justify-between gap-4 flex-wrap pt-4 border-t border-[rgba(238,241,247,0.08)]">
+        <div className="flex items-center justify-between gap-4 flex-wrap pt-4 border-t border-[rgba(20,25,35,0.08)]">
           <div className="flex flex-wrap gap-1.5">
             {project.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 text-[11px] text-[#B8C0D0]"
+                className="px-2.5 py-1 text-[11px] text-[#3B4457]"
                 style={{
                   borderRadius: 'var(--radius-sm)',
-                  background: 'rgba(238, 241, 247, 0.05)',
-                  border: '1px solid var(--line)',
+                  background: '#ECEFF5',
+                  border: '1px solid rgba(20, 25, 35, 0.07)',
                 }}
               >
                 {tag}
@@ -127,12 +127,12 @@ export default function Projects() {
           >
             <div>
               <span className="chapter-label mb-4">Chapter 03 — Selected Work</span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EEF1F7] leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#141923] leading-tight">
                 AI & product{' '}
-                <span className="text-[#B8C0D0]">projects.</span>
+                <span className="text-[#647087]">projects.</span>
               </h2>
             </div>
-            <p className="text-sm text-[#7F889B] max-w-sm">
+            <p className="text-sm text-[#647087] max-w-sm">
               Select any card to read the full overview, responsibilities, and outcomes.
             </p>
           </motion.div>

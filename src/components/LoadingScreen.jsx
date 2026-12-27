@@ -59,7 +59,7 @@ export default function LoadingScreen({ onComplete }) {
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center px-6"
-          style={{ background: '#0A0B0E' }}
+          style={{ background: '#F5F7FA' }}
         >
           <motion.div
             initial={{ scale: 0.85, opacity: 0 }}
@@ -68,10 +68,10 @@ export default function LoadingScreen({ onComplete }) {
             className="w-full max-w-sm surface-elevated p-8 text-center"
           >
             <div
-              className="mx-auto mb-6 w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold text-[#EEF1F7]"
+              className="mx-auto mb-6 w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold text-[#141923]"
               style={{
-                background: 'rgba(238, 241, 247, 0.09)',
-                border: '1px solid rgba(238, 241, 247, 0.18)',
+                background: '#ECEFF5',
+                border: '1px solid rgba(20, 25, 35, 0.12)',
                 fontFamily: 'var(--font-display)',
               }}
             >
@@ -80,7 +80,7 @@ export default function LoadingScreen({ onComplete }) {
 
             <div className="min-h-[24px] mb-5">
               {visibleLines.length > 0 && (
-                <p className="text-sm text-[#B8C0D0]">
+                <p className="text-sm text-[#3B4457]">
                   {visibleLines[visibleLines.length - 1]}
                 </p>
               )}
@@ -88,17 +88,17 @@ export default function LoadingScreen({ onComplete }) {
 
             <div
               className="relative h-1.5 rounded-full overflow-hidden"
-              style={{ background: 'rgba(238, 241, 247, 0.10)' }}
+              style={{ background: '#ECEFF5' }}
             >
               <motion.div
                 className="absolute inset-y-0 left-0 rounded-full"
-                style={{ background: '#EEF1F7' }}
+                style={{ background: '#141923' }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.16, ease: 'easeOut' }}
               />
             </div>
 
-            <div className="flex justify-between mt-3 text-xs text-[#7F889B]">
+            <div className="flex justify-between mt-3 text-xs text-[#647087]">
               <span>Giridhar Shyam</span>
               <span>{progress}%</span>
             </div>

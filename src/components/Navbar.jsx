@@ -41,13 +41,13 @@ export default function Navbar() {
         aria-label="Main navigation"
         className="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden md:flex items-center gap-1.5 px-3 py-2 rounded-full transition-all duration-300"
         style={{
-          background: scrolled ? 'rgba(18, 20, 26, 0.90)' : 'rgba(18, 20, 26, 0.68)',
-          border: '1px solid rgba(238, 241, 247, 0.14)',
+          background: scrolled ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.78)',
+          border: '1px solid rgba(20, 25, 35, 0.10)',
           boxShadow: scrolled
-            ? '0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(238, 241, 247, 0.08)'
-            : '0 10px 30px rgba(0, 0, 0, 0.32)',
-          backdropFilter: 'blur(24px)',
-          WebkitBackdropFilter: 'blur(24px)',
+            ? '0 14px 36px rgba(20, 25, 35, 0.10), 0 2px 8px rgba(20, 25, 35, 0.04)'
+            : '0 8px 24px rgba(20, 25, 35, 0.06)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
         }}
       >
         {/* Brand monogram */}
@@ -56,8 +56,8 @@ export default function Navbar() {
           id="nav-logo"
           className="mr-2 flex items-center justify-center w-9 h-9 rounded-full text-xs font-bold tracking-wide transition-transform duration-200 hover:scale-105"
           style={{
-            background: 'rgba(238, 241, 247, 0.10)',
-            border: '1px solid rgba(238, 241, 247, 0.16)',
+            background: '#ECEFF5',
+            border: '1px solid rgba(20, 25, 35, 0.10)',
             color: 'var(--ink)',
             fontFamily: 'var(--font-display)',
           }}
@@ -84,8 +84,8 @@ export default function Navbar() {
                     layoutId="nav-active-pill"
                     className="absolute inset-0 rounded-full"
                     style={{
-                      background: 'rgba(238, 241, 247, 0.11)',
-                      border: '1px solid rgba(238, 241, 247, 0.14)',
+                      background: '#ECEFF5',
+                      border: '1px solid rgba(20, 25, 35, 0.08)',
                     }}
                     transition={{ type: 'spring', bounce: 0.22, duration: 0.4 }}
                   />
@@ -103,7 +103,7 @@ export default function Navbar() {
           aria-label={soundEnabled ? 'Mute interface sounds' : 'Enable interface sounds'}
           className="ml-1 flex items-center justify-center w-9 h-9 rounded-full transition-colors duration-200"
           style={{
-            background: soundEnabled ? 'rgba(238, 241, 247, 0.12)' : 'transparent',
+            background: soundEnabled ? '#ECEFF5' : 'transparent',
             color: soundEnabled ? 'var(--ink)' : 'var(--ink-dim)',
           }}
         >
@@ -130,11 +130,11 @@ export default function Navbar() {
           aria-label="Mobile navigation"
           className="flex items-center justify-between gap-1 px-2 py-2 rounded-full"
           style={{
-            background: 'rgba(18, 20, 26, 0.94)',
-            border: '1px solid rgba(238, 241, 247, 0.14)',
-            boxShadow: '0 14px 40px rgba(0, 0, 0, 0.6)',
-            backdropFilter: 'blur(24px)',
-            WebkitBackdropFilter: 'blur(24px)',
+            background: 'rgba(255, 255, 255, 0.94)',
+            border: '1px solid rgba(20, 25, 35, 0.10)',
+            boxShadow: '0 12px 32px rgba(20, 25, 35, 0.12)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
           }}
         >
           {NAV_ITEMS.map(({ id, label }) => {
@@ -153,8 +153,8 @@ export default function Navbar() {
                     layoutId="mobile-nav-pill"
                     className="absolute inset-0 rounded-full"
                     style={{
-                      background: 'rgba(238, 241, 247, 0.12)',
-                      border: '1px solid rgba(238, 241, 247, 0.14)',
+                      background: '#ECEFF5',
+                      border: '1px solid rgba(20, 25, 35, 0.08)',
                     }}
                     transition={{ type: 'spring', bounce: 0.22, duration: 0.4 }}
                   />

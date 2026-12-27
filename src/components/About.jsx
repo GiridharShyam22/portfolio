@@ -63,9 +63,9 @@ export default function About() {
           className="mb-14 md:mb-18"
         >
           <span className="chapter-label mb-4">Chapter 02 — Profile</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EEF1F7] leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#141923] leading-tight">
             Turning complex ideas into{' '}
-            <span className="text-[#B8C0D0]">working products.</span>
+            <span className="text-[#647087]">working products.</span>
           </h2>
         </motion.div>
 
@@ -78,10 +78,10 @@ export default function About() {
             transition={{ duration: 0.7 }}
             className="space-y-6"
           >
-            <p className="text-base md:text-lg leading-relaxed text-[#EEF1F7]/90">
-              I'm <strong className="font-semibold text-[#EEF1F7]">Giridhar Shyam Samsani</strong>, a B.Tech Computer Science and Engineering (AI & Machine Learning) student graduating in 2027.
+            <p className="text-base md:text-lg leading-relaxed text-[#141923]">
+              I'm <strong className="font-semibold text-[#141923]">Giridhar Shyam Samsani</strong>, a B.Tech Computer Science and Engineering (AI & Machine Learning) student graduating in 2027.
             </p>
-            <p className="text-base leading-relaxed text-[#B8C0D0]">
+            <p className="text-base leading-relaxed text-[#3B4457]">
               Across my internships, I've built multi-agent, Generative AI, and full-stack products end to end—including cloud deployment. My core strengths span Python, TypeScript, React, FastAPI, Node.js, PostgreSQL, and Google Agent Development Kit.
             </p>
 
@@ -92,21 +92,21 @@ export default function About() {
                   className="w-11 h-11 flex items-center justify-center flex-shrink-0"
                   style={{
                     borderRadius: 'var(--radius-sm)',
-                    background: 'rgba(238, 241, 247, 0.08)',
-                    border: '1px solid var(--line-strong)',
+                    background: '#ECEFF5',
+                    border: '1px solid rgba(20, 25, 35, 0.10)',
                     color: 'var(--ink)',
                   }}
                 >
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-medium uppercase tracking-widest text-[#7F889B] mb-1">
+                  <div className="text-xs font-medium uppercase tracking-widest text-[#647087] mb-1">
                     Education
                   </div>
-                  <h3 className="text-base md:text-lg font-semibold text-[#EEF1F7] leading-snug">
+                  <h3 className="text-base md:text-lg font-semibold text-[#141923] leading-snug">
                     B.Tech, Computer Science and Engineering (AI & Machine Learning)
                   </h3>
-                  <p className="text-sm text-[#B8C0D0] mt-1">
+                  <p className="text-sm text-[#3B4457] mt-1">
                     Kakinada Institute of Engineering and Technology (KIET)
                   </p>
                   <div className="flex flex-wrap gap-2 mt-3">
@@ -141,10 +141,10 @@ export default function About() {
             className="surface-panel p-4 md:p-6"
           >
             <div className="flex items-center justify-between px-2 pb-2">
-              <span className="text-xs font-medium uppercase tracking-widest text-[#7F889B]">
+              <span className="text-xs font-medium uppercase tracking-widest text-[#647087]">
                 Interactive Skill Sphere
               </span>
-              <span className="text-xs text-[#7F889B]">Drag or hover</span>
+              <span className="text-xs text-[#647087]">Drag or hover</span>
             </div>
             <SkillGraph />
           </motion.div>
@@ -170,18 +170,18 @@ export default function About() {
                     className="surface-panel p-5"
                     style={{ borderRadius: 'var(--radius-md)' }}
                   >
-                    <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3">
+                    <h3 className="text-xs font-semibold uppercase tracking-widest text-[#141923] mb-3">
                       {category}
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {items.map((skill) => (
                         <span
                           key={skill}
-                          className="px-2.5 py-1 text-xs text-[#B8C0D0]"
+                          className="px-2.5 py-1 text-xs text-[#3B4457]"
                           style={{
                             borderRadius: 'var(--radius-sm)',
-                            background: 'rgba(238, 241, 247, 0.05)',
-                            border: '1px solid var(--line)',
+                            background: '#ECEFF5',
+                            border: '1px solid rgba(20, 25, 35, 0.07)',
                           }}
                         >
                           {skill}
@@ -206,8 +206,8 @@ export default function About() {
               transition={{ delay: i * 0.08, duration: 0.55 }}
             >
               <TiltSurface maxTilt={5} lift={3} className="surface-panel p-6 text-center h-full">
-                <div className="text-2xl md:text-3xl font-bold text-[#EEF1F7]">{value}</div>
-                <div className="text-xs text-[#7F889B] mt-1.5 leading-snug">{label}</div>
+                <div className="text-2xl md:text-3xl font-bold text-[#141923]">{value}</div>
+                <div className="text-xs text-[#647087] mt-1.5 leading-snug">{label}</div>
               </TiltSurface>
             </motion.div>
           ))}

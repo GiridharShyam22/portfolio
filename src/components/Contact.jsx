@@ -43,18 +43,18 @@ export default function Contact() {
               <div className="p-8 md:p-12 lg:p-16">
                 <span className="surface-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium mb-7">
                   <span
-                    className="w-1.5 h-1.5 rounded-full bg-[#EEF1F7]"
+                    className="w-1.5 h-1.5 rounded-full bg-[#141923]"
                     style={{ animation: 'pulse-soft 2.2s ease-in-out infinite' }}
                   />
                   Available for Internships & Roles
                 </span>
 
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EEF1F7] leading-tight mb-5">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#141923] leading-tight mb-5">
                   Let's build something{' '}
-                  <span className="text-[#B8C0D0]">meaningful together.</span>
+                  <span className="text-[#647087]">meaningful together.</span>
                 </h2>
 
-                <p className="text-base md:text-lg leading-relaxed text-[#B8C0D0] max-w-lg mb-9">
+                <p className="text-base md:text-lg leading-relaxed text-[#3B4457] max-w-lg mb-9">
                   Open to AI Engineer internships, full-stack product roles, and thoughtful collaborations. Reach out directly and I'll respond promptly.
                 </p>
 
@@ -79,26 +79,26 @@ export default function Contact() {
               </div>
 
               {/* Right Direct Details */}
-              <div className="p-8 md:p-12 lg:p-12 border-t lg:border-t-0 lg:border-l border-[rgba(238,241,247,0.10)] bg-[#12141A]/50 flex flex-col justify-between gap-6">
+              <div className="p-8 md:p-12 lg:p-12 border-t lg:border-t-0 lg:border-l border-[rgba(20,25,35,0.08)] bg-[#F5F7FA]/80 flex flex-col justify-between gap-6">
                 <div className="surface-panel p-5 space-y-3.5" style={{ borderRadius: 'var(--radius-md)' }}>
-                  <div className="text-xs font-medium uppercase tracking-widest text-[#7F889B]">
+                  <div className="text-xs font-medium uppercase tracking-widest text-[#647087]">
                     Direct Details
                   </div>
                   <a
                     href="mailto:giridharsyamsamsani@gmail.com"
-                    className="flex items-center gap-3 text-sm font-medium text-[#EEF1F7] hover:text-[#B8C0D0] transition-colors break-all"
+                    className="flex items-center gap-3 text-sm font-medium text-[#141923] hover:text-[#3B4457] transition-colors break-all"
                   >
-                    <Mail className="w-4 h-4 text-[#7F889B] flex-shrink-0" />
+                    <Mail className="w-4 h-4 text-[#647087] flex-shrink-0" />
                     giridharsyamsamsani@gmail.com
                   </a>
                   <a
                     href="tel:+919705384535"
-                    className="flex items-center gap-3 text-sm font-medium text-[#B8C0D0] hover:text-[#EEF1F7] transition-colors"
+                    className="flex items-center gap-3 text-sm font-medium text-[#3B4457] hover:text-[#141923] transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#7F889B] flex-shrink-0" />
+                    <Phone className="w-4 h-4 text-[#647087] flex-shrink-0" />
                     +91 9705384535
                   </a>
-                  <div className="flex items-center gap-3 text-sm text-[#7F889B]">
+                  <div className="flex items-center gap-3 text-sm text-[#647087]">
                     <MapPin className="w-4 h-4 flex-shrink-0" />
                     Amalapuram, Andhra Pradesh
                   </div>
@@ -127,21 +127,21 @@ export default function Contact() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-3 px-4 py-3.5 transition-colors"
+                      className="group flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-[#ECEFF5]"
                       style={{
                         borderRadius: 'var(--radius-md)',
-                        background: 'rgba(238, 241, 247, 0.05)',
-                        border: '1px solid var(--line)',
+                        background: '#FFFFFF',
+                        border: '1px solid rgba(20, 25, 35, 0.09)',
                       }}
                     >
                       <span className="flex items-center gap-3 min-w-0">
-                        <span className="text-[#EEF1F7] flex-shrink-0"><Icon /></span>
+                        <span className="text-[#141923] flex-shrink-0"><Icon /></span>
                         <span className="min-w-0">
-                          <span className="block text-sm font-semibold text-[#EEF1F7]">{label}</span>
-                          <span className="block text-xs text-[#7F889B] truncate">{sub}</span>
+                          <span className="block text-sm font-semibold text-[#141923]">{label}</span>
+                          <span className="block text-xs text-[#647087] truncate">{sub}</span>
                         </span>
                       </span>
-                      <ArrowUpRight className="w-4 h-4 text-[#7F889B] group-hover:text-[#EEF1F7] transition-colors flex-shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-[#647087] group-hover:text-[#141923] transition-colors flex-shrink-0" />
                     </a>
                   ))}
                 </div>

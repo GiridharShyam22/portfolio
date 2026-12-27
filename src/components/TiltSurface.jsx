@@ -45,7 +45,7 @@ export default function TiltSurface({
     ref.current.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-${lift}px)`;
     if (shineRef.current) {
       shineRef.current.style.opacity = '1';
-      shineRef.current.style.background = `radial-gradient(circle 280px at ${px * 100}% ${py * 100}%, rgba(238, 241, 247, 0.09), transparent 72%)`;
+      shineRef.current.style.background = `radial-gradient(circle 280px at ${px * 100}% ${py * 100}%, rgba(20, 25, 35, 0.045), transparent 72%)`;
     }
   };
 

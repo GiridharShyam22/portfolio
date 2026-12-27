@@ -52,13 +52,13 @@ function Node({ position, skill }) {
         onPointerOut={() => setHovered(false)}
       >
         <sphereGeometry args={[hovered ? 0.3 : 0.16, 16, 16]} />
-        <meshBasicMaterial color={hovered ? '#EEF1F7' : '#8A94A8'} />
+        <meshBasicMaterial color={hovered ? '#141923' : '#647087'} />
       </mesh>
 
       {/* Subtle halo */}
       <mesh>
         <sphereGeometry args={[hovered ? 0.48 : 0.26, 16, 16]} />
-        <meshBasicMaterial color={hovered ? '#EEF1F7' : '#586174'} transparent opacity={hovered ? 0.28 : 0.18} />
+        <meshBasicMaterial color={hovered ? '#141923' : '#95A0B5'} transparent opacity={hovered ? 0.22 : 0.18} />
       </mesh>
 
       <Html
@@ -68,15 +68,15 @@ function Node({ position, skill }) {
         zIndexRange={[100, 0]}
       >
         <div
-          className="flex flex-col items-center px-3 py-2 backdrop-blur-md shadow-xl"
+          className="flex flex-col items-center px-3 py-2 backdrop-blur-md shadow-lg"
           style={{
-            background: 'rgba(18, 20, 26, 0.94)',
-            border: '1px solid rgba(238, 241, 247, 0.18)',
+            background: 'rgba(255, 255, 255, 0.96)',
+            border: '1px solid rgba(20, 25, 35, 0.14)',
             borderRadius: '14px',
           }}
         >
-          <Icon size={20} className="text-[#EEF1F7] mb-1" />
-          <span className="text-[#EEF1F7] text-xs font-medium whitespace-nowrap">{skill.name}</span>
+          <Icon size={20} className="text-[#141923] mb-1" />
+          <span className="text-[#141923] text-xs font-medium whitespace-nowrap">{skill.name}</span>
         </div>
       </Html>
     </group>
@@ -136,10 +136,10 @@ function Network() {
         <Line
           key={i}
           points={line}
-          color="#3A4152"
+          color="#C2CBD9"
           lineWidth={1}
           transparent
-          opacity={0.42}
+          opacity={0.75}
         />
       ))}
       {nodes.map((node, i) => (
@@ -151,9 +151,9 @@ function Network() {
 
 export default function SkillGraph() {
   return (
-    <div className="w-full h-[360px] md:h-[420px] cursor-grab active:cursor-grabbing rounded-[20px] overflow-hidden">
+    <div className="w-full h-[360px] md:h-[420px] cursor-grab active:cursor-grabbing rounded-[20px] overflow-hidden bg-[#F5F7FA]">
       <Canvas camera={{ position: [0, 0, 8.2], fov: 56 }}>
-        <fog attach="fog" args={['#12141A', 6, 16]} />
+        <fog attach="fog" args={['#F5F7FA', 6, 16]} />
         <Network />
         <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.5} />
       </Canvas>

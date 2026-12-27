@@ -28,7 +28,7 @@ export default function ResumeModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[200] bg-black/75 backdrop-blur-md"
+            className="fixed inset-0 z-[200] bg-[#141923]/35 backdrop-blur-sm"
             onClick={close}
             aria-hidden="true"
           />
@@ -47,20 +47,20 @@ export default function ResumeModal() {
           >
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
-                <p className="text-xs font-medium uppercase tracking-widest text-[#7F889B] mb-1.5">
+                <p className="text-xs font-medium uppercase tracking-widest text-[#647087] mb-1.5">
                   Resume
                 </p>
-                <h2 className="text-2xl font-bold text-[#EEF1F7] leading-tight">
+                <h2 className="text-2xl font-bold text-[#141923] leading-tight">
                   View my resume
                 </h2>
               </div>
               <button
                 onClick={close}
                 aria-label="Close resume modal"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors flex-shrink-0"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors flex-shrink-0 hover:bg-[#E4E9F2]"
                 style={{
-                  background: 'rgba(238, 241, 247, 0.08)',
-                  border: '1px solid var(--line-strong)',
+                  background: '#ECEFF5',
+                  border: '1px solid rgba(20, 25, 35, 0.10)',
                   color: 'var(--ink)',
                 }}
               >
@@ -74,21 +74,21 @@ export default function ResumeModal() {
                   className="w-11 h-11 flex items-center justify-center flex-shrink-0"
                   style={{
                     borderRadius: 'var(--radius-sm)',
-                    background: 'rgba(238, 241, 247, 0.08)',
-                    border: '1px solid var(--line-strong)',
+                    background: '#ECEFF5',
+                    border: '1px solid rgba(20, 25, 35, 0.10)',
                     color: 'var(--ink)',
                   }}
                 >
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-[#EEF1F7]">
+                  <h3 className="text-base font-semibold text-[#141923]">
                     Giridhar Shyam Samsani — AI Engineer
                   </h3>
-                  <p className="text-xs text-[#7F889B] mt-1">
+                  <p className="text-xs text-[#647087] mt-1">
                     Multi-Agent Systems · Generative AI · Full-Stack
                   </p>
-                  <p className="text-sm text-[#B8C0D0] mt-2 leading-relaxed">
+                  <p className="text-sm text-[#3B4457] mt-2 leading-relaxed">
                     Latest resume highlighting internships, AI and product projects, education, skills, and certifications.
                   </p>
                 </div>

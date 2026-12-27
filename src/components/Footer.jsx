@@ -4,36 +4,36 @@ export default function Footer() {
   return (
     <footer className="relative px-6 md:px-12 pb-24 md:pb-12 pt-4">
       <div className="max-w-7xl mx-auto surface-panel px-8 py-10 md:px-12 md:py-12">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_0.9fr] gap-8 pb-8 border-b border-[rgba(238,241,247,0.10)]">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_0.9fr] gap-8 pb-8 border-b border-[rgba(20,25,35,0.09)]">
           {/* Brand */}
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <div
                 className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold"
                 style={{
-                  background: 'rgba(238, 241, 247, 0.10)',
-                  border: '1px solid rgba(238, 241, 247, 0.18)',
+                  background: '#ECEFF5',
+                  border: '1px solid rgba(20, 25, 35, 0.12)',
                   color: 'var(--ink)',
                   fontFamily: 'var(--font-display)',
                 }}
               >
                 GS
               </div>
-              <span className="text-base font-bold text-[#EEF1F7]" style={{ fontFamily: 'var(--font-display)' }}>
+              <span className="text-base font-bold text-[#141923]" style={{ fontFamily: 'var(--font-display)' }}>
                 Giridhar Shyam Samsani
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-[#7F889B] max-w-xs">
+            <p className="text-sm leading-relaxed text-[#647087] max-w-xs">
               AI Engineer building multi-agent, Generative AI, and full-stack products from concept to cloud deployment.
             </p>
           </div>
 
           {/* Navigation */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3.5">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#141923] mb-3.5">
               Navigation
             </h3>
-            <ul className="space-y-2 text-sm text-[#7F889B]">
+            <ul className="space-y-2 text-sm text-[#647087]">
               {[
                 { label: 'Home', href: '#home' },
                 { label: 'About', href: '#about' },
@@ -42,7 +42,7 @@ export default function Footer() {
                 { label: 'Contact', href: '#contact' },
               ].map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="hover:text-[#EEF1F7] transition-colors">
+                  <a href={link.href} className="hover:text-[#141923] transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -52,17 +52,17 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3.5">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#141923] mb-3.5">
               Contact
             </h3>
-            <ul className="space-y-2 text-sm text-[#7F889B]">
+            <ul className="space-y-2 text-sm text-[#647087]">
               <li>
-                <a href="mailto:giridharsyamsamsani@gmail.com" className="hover:text-[#EEF1F7] transition-colors break-all">
+                <a href="mailto:giridharsyamsamsani@gmail.com" className="hover:text-[#141923] transition-colors break-all">
                   giridharsyamsamsani@gmail.com
                 </a>
               </li>
               <li>
-                <a href="tel:+919705384535" className="hover:text-[#EEF1F7] transition-colors">
+                <a href="tel:+919705384535" className="hover:text-[#141923] transition-colors">
                   +91 9705384535
                 </a>
               </li>
@@ -72,16 +72,16 @@ export default function Footer() {
 
           {/* Social & Legal */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#EEF1F7] mb-3.5">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#141923] mb-3.5">
               Connect
             </h3>
-            <ul className="space-y-2 text-sm text-[#7F889B]">
+            <ul className="space-y-2 text-sm text-[#647087]">
               <li>
                 <a
                   href="https://www.linkedin.com/in/giridharshyam/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#EEF1F7] transition-colors"
+                  className="hover:text-[#141923] transition-colors"
                 >
                   LinkedIn
                 </a>
@@ -91,7 +91,7 @@ export default function Footer() {
                   href="https://github.com/GiridharShyam"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#EEF1F7] transition-colors"
+                  className="hover:text-[#141923] transition-colors"
                 >
                   GitHub
                 </a>
@@ -101,7 +101,7 @@ export default function Footer() {
                   href="https://giridharshyam.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#EEF1F7] transition-colors"
+                  className="hover:text-[#141923] transition-colors"
                 >
                   Portfolio
                 </a>
@@ -110,13 +110,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7F889B]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#647087]">
           <p>© {year} Giridhar Shyam Samsani. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            <a href="#privacy-placeholder" className="hover:text-[#EEF1F7] transition-colors" title="Placeholder — link Privacy Policy here">
+            <a href="#privacy-placeholder" className="hover:text-[#141923] transition-colors" title="Placeholder — link Privacy Policy here">
               Privacy Policy
             </a>
-            <a href="#terms-placeholder" className="hover:text-[#EEF1F7] transition-colors" title="Placeholder — link Terms of Use here">
+            <a href="#terms-placeholder" className="hover:text-[#141923] transition-colors" title="Placeholder — link Terms of Use here">
               Terms
             </a>
           </div>
