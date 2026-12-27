@@ -17,43 +17,39 @@ export default function CustomCursor() {
     styleEl.textContent = '*, *::before, *::after { cursor: none !important; }';
     document.head.appendChild(styleEl);
 
-    /* Track raw mouse position — dot moves INSTANTLY */
     const onMove = (e) => {
       mouse.current = { x: e.clientX, y: e.clientY };
       if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${e.clientX - (parseInt(dotRef.current.style.width) / 2 || 5)}px, ${e.clientY - (parseInt(dotRef.current.style.width) / 2 || 5)}px, 0)`;
+        const half = (parseFloat(dotRef.current.style.width) || 10) / 2;
+        dotRef.current.style.transform = `translate3d(${e.clientX - half}px, ${e.clientY - half}px, 0)`;
       }
     };
 
-    /* RAF loop — ring follows with HIGH lerp (0.38) for minimal lag */
     const loop = () => {
-      const LERP = 0.38; /* ← higher = faster ring response */
+      const LERP = 0.36;
       ring.current.x += (mouse.current.x - ring.current.x) * LERP;
       ring.current.y += (mouse.current.y - ring.current.y) * LERP;
 
       if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ring.current.x - (parseInt(ringRef.current.style.width) / 2 || 20)}px, ${ring.current.y - (parseInt(ringRef.current.style.width) / 2 || 20)}px, 0)`;
+        const half = (parseFloat(ringRef.current.style.width) || 38) / 2;
+        ringRef.current.style.transform = `translate3d(${ring.current.x - half}px, ${ring.current.y - half}px, 0)`;
       }
       rafRef.current = requestAnimationFrame(loop);
     };
     rafRef.current = requestAnimationFrame(loop);
 
-    /* Hover state helpers */
     const setHover = () => {
       if (isHovering.current) return;
       isHovering.current = true;
       if (dotRef.current) {
         dotRef.current.style.width = '14px';
         dotRef.current.style.height = '14px';
-        dotRef.current.style.background = '#ffffff';
-        dotRef.current.style.boxShadow = '0 0 16px #ffffff, 0 0 32px rgba(255,255,255,0.6)';
-        dotRef.current.style.transform = dotRef.current.style.transform; /* keep pos */
       }
       if (ringRef.current) {
-        ringRef.current.style.width = '56px';
-        ringRef.current.style.height = '56px';
-        ringRef.current.style.borderColor = 'rgba(255,255,255,0.7)';
-        ringRef.current.style.background = 'rgba(255,255,255,0.1)';
+        ringRef.current.style.width = '52px';
+        ringRef.current.style.height = '52px';
+        ringRef.current.style.borderWidth = '2px';
+        ringRef.current.style.background = 'rgba(255, 255, 255, 0.14)';
       }
     };
 
@@ -63,20 +59,17 @@ export default function CustomCursor() {
       if (dotRef.current) {
         dotRef.current.style.width = '10px';
         dotRef.current.style.height = '10px';
-        dotRef.current.style.background = '#ffffff';
-        dotRef.current.style.boxShadow = '0 0 12px rgba(255,255,255,0.9)';
       }
       if (ringRef.current) {
-        ringRef.current.style.width = '40px';
-        ringRef.current.style.height = '40px';
-        ringRef.current.style.borderColor = 'rgba(255,255,255,0.5)';
+        ringRef.current.style.width = '38px';
+        ringRef.current.style.height = '38px';
+        ringRef.current.style.borderWidth = '1.5px';
         ringRef.current.style.background = 'transparent';
       }
     };
 
     const INTERACTIVE = 'a, button, [role="button"], input, textarea, select, label, [tabindex]';
 
-    /* Event delegation — single pair of listeners on document */
     const onMouseOver = (e) => {
       if (e.target.closest(INTERACTIVE)) setHover();
     };
@@ -99,9 +92,10 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* ── Inner dot — moves instantly with mouse ── */}
+      {/* Inner dot — difference blend keeps it dark on light areas and light on dark areas */}
       <div
         ref={dotRef}
+        aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0,
@@ -109,31 +103,33 @@ export default function CustomCursor() {
           width: '10px',
           height: '10px',
           borderRadius: '50%',
-          background: '#ffffff',
-          boxShadow: '0 0 12px rgba(255,255,255,0.9)',
+          background: '#FFFFFF',
+          mixBlendMode: 'difference',
           pointerEvents: 'none',
           zIndex: 999999,
           willChange: 'transform',
-          transition: 'width 0.15s ease, height 0.15s ease, background 0.15s ease, box-shadow 0.15s ease',
+          transition: 'width 0.16s ease, height 0.16s ease',
           transform: 'translate3d(-200px, -200px, 0)',
         }}
       />
-      {/* ── Outer ring — follows with controlled lag ── */}
+      {/* Outer ring — follows smoothly with high contrast on every background */}
       <div
         ref={ringRef}
+        aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
-          width: '40px',
-          height: '40px',
+          width: '38px',
+          height: '38px',
           borderRadius: '50%',
-          border: '1.5px solid rgba(255,255,255,0.5)',
+          border: '1.5px solid #FFFFFF',
           background: 'transparent',
+          mixBlendMode: 'difference',
           pointerEvents: 'none',
           zIndex: 999998,
           willChange: 'transform',
-          transition: 'width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease',
+          transition: 'width 0.2s ease, height 0.2s ease, border-width 0.2s ease, background 0.2s ease',
           transform: 'translate3d(-200px, -200px, 0)',
         }}
       />

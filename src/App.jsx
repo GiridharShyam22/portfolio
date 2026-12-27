@@ -45,37 +45,34 @@ function App() {
         <main className="relative z-10">
           <Hero />
 
-          {/* Section Divider */}
-          <div className="max-w-5xl mx-auto px-6 md:px-12">
-            <div className="section-divider" />
+          <div style={{ background: 'linear-gradient(180deg, #F5F7FA 0%, #EDF1F7 100%)' }}>
+            <About />
           </div>
 
-          <About />
-
-          {/* Section Divider */}
-          <div className="max-w-5xl mx-auto px-6 md:px-12">
-            <div className="section-divider" />
+          <div style={{ background: 'linear-gradient(180deg, #EDF1F7 0%, #DCE3EE 65%, #C9D3E4 100%)' }}>
+            <Projects />
           </div>
 
-          <Projects />
+          {/* Seamless light-to-dark transition bridge */}
+          <div
+            aria-hidden="true"
+            className="h-28 md:h-36 w-full"
+            style={{ background: 'linear-gradient(180deg, #C9D3E4 0%, #556178 48%, #1E2533 100%)' }}
+          />
 
-          {/* Section Divider */}
-          <div className="max-w-5xl mx-auto px-6 md:px-12">
-            <div className="section-divider" />
+          <div style={{ background: 'linear-gradient(180deg, #1E2533 0%, #151A25 100%)' }}>
+            <Experience />
           </div>
 
-          <Experience />
-
-          {/* Section Divider */}
-          <div className="max-w-5xl mx-auto px-6 md:px-12">
-            <div className="section-divider" />
+          <div style={{ background: 'linear-gradient(180deg, #151A25 0%, #0E121A 100%)' }}>
+            <Contact />
           </div>
-
-          <Contact />
         </main>
 
-        {/* ── Footer ── */}
-        <Footer />
+        {/* ── Footer (Deepest shade of the palette) ── */}
+        <div style={{ background: 'linear-gradient(180deg, #0E121A 0%, #090C11 100%)' }}>
+          <Footer />
+        </div>
 
         {/* ── Resume Modal ── */}
         <ResumeModal />
