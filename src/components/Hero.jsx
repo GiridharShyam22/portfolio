@@ -35,18 +35,18 @@ function useTypewriter(words, speed = 80, pause = 1800) {
 }
 
 const roles = [
-  'AI/ML Developer',
+  'AI Engineer',
+  'Multi-Agent Systems Builder',
+  'Generative AI Developer',
   'Full-Stack Engineer',
-  'Computer Vision Engineer',
-  'Problem Solver',
-  'building intelligent systems',
+  'Computer Vision Intern Alumni',
 ];
 
 const skills = [
-  { icon: Brain, label: 'AI & ML', sub: 'TensorFlow · OpenCV · scikit-learn' },
-  { icon: Code2, label: 'Full-Stack', sub: 'React · Node · FastAPI' },
-  { icon: Globe, label: 'Systems', sub: 'MongoDB · PostgreSQL · Docker' },
-  { icon: Zap, label: 'Real-time', sub: 'Socket.io · WebRTC · WebSockets' },
+  { icon: Brain, label: 'AI & Agents', sub: 'LLMs · Multi-Agent · RAG · Google ADK' },
+  { icon: Code2, label: 'Full-Stack', sub: 'React · Next.js · FastAPI · Node.js' },
+  { icon: Globe, label: 'Data & Cloud', sub: 'PostgreSQL · Supabase · Vercel · Render' },
+  { icon: Zap, label: 'Vision & RT', sub: 'OpenCV · MediaPipe · LiveKit WebRTC' },
 ];
 
 /* ════════════════════════════════════════
@@ -231,7 +231,7 @@ function HoloAvatar({ imgSrc }) {
           backdropFilter: 'blur(12px)',
         }}
       >
-        <div className="text-xl font-black" style={{ color: '#727272' }}>15+</div>
+        <div className="text-xl font-black" style={{ color: '#727272' }}>10+</div>
         <div className="text-[9px] font-mono uppercase tracking-widest" style={{ color: 'rgba(229,229,229,0.7)' }}>Hackathons</div>
       </motion.div>
 
@@ -248,8 +248,8 @@ function HoloAvatar({ imgSrc }) {
           backdropFilter: 'blur(12px)',
         }}
       >
-        <div className="text-xl font-black" style={{ color: '#a0a0a0' }}>5+</div>
-        <div className="text-[9px] font-mono uppercase tracking-widest" style={{ color: 'rgba(229,229,229,0.7)' }}>Projects</div>
+        <div className="text-xl font-black" style={{ color: '#a0a0a0' }}>3</div>
+        <div className="text-[9px] font-mono uppercase tracking-widest" style={{ color: 'rgba(229,229,229,0.7)' }}>Internships</div>
       </motion.div>
 
       {/* ── HUD scan line animation ── */}
@@ -378,7 +378,7 @@ export default function Hero() {
               Open to Work
             </div>
             <span className="font-mono text-xs tracking-[0.2em] uppercase" style={{ color: 'rgba(114,114,114,0.6)' }}>
-              AI/ML · Full-Stack
+              AI Engineer · Multi-Agent · Full-Stack
             </span>
           </motion.div>
 
@@ -418,7 +418,7 @@ export default function Hero() {
             className="font-mono text-xs tracking-[0.2em] uppercase"
             style={{ color: 'rgba(114,114,114,0.65)' }}
           >
-            // ai & ml developer · full-stack engineer
+            // ai engineer · amalapuram, andhra pradesh
           </motion.div>
 
           {/* Typewriter */}
@@ -446,7 +446,7 @@ export default function Hero() {
             className="text-sm md:text-base leading-relaxed max-w-xl"
             style={{ color: 'rgba(229,229,229,0.9)' }}
           >
-            Passionate about building intelligent systems — from ML pipelines and computer vision to full-stack applications. Turning complex problems into elegant, scalable solutions.
+            B.Tech Computer Science and Engineering (AI and Machine Learning) student, graduating in 2027, with internship experience building multi-agent, Generative AI and full-stack products end to end, including cloud deployment. Skilled in Python, TypeScript, React, FastAPI, Node.js, PostgreSQL and Google Agent Development Kit.
           </motion.p>
 
           {/* Skill panels */}

@@ -3,30 +3,42 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Html, Line, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import {
-  SiPython, SiTensorflow, SiOpencv, SiPytorch, SiScikitlearn,
-  SiReact, SiNextdotjs, SiNodedotjs, SiFastapi, SiFlutter,
-  SiMongodb, SiPostgresql, SiDocker, SiSocketdotio, SiWebrtc,
-  SiFirebase, SiJsonwebtokens
+  SiPython, SiJavascript, SiTypescript, SiTensorflow, SiKeras,
+  SiOpencv, SiScikitlearn, SiPandas, SiNumpy,
+  SiReact, SiNextdotjs, SiVite, SiTailwindcss, SiHtml5,
+  SiNodedotjs, SiExpress, SiFastapi, SiFlask,
+  SiPostgresql, SiSupabase, SiMongodb, SiSqlite,
+  SiGit, SiGithub, SiVercel, SiRender, SiGoogle
 } from 'react-icons/si';
 
 const SKILLS = [
   { name: 'Python', icon: SiPython },
+  { name: 'JavaScript', icon: SiJavascript },
+  { name: 'TypeScript', icon: SiTypescript },
+  { name: 'Google ADK', icon: SiGoogle },
   { name: 'TensorFlow', icon: SiTensorflow },
+  { name: 'Keras', icon: SiKeras },
+  { name: 'Scikit-learn', icon: SiScikitlearn },
   { name: 'OpenCV', icon: SiOpencv },
-  { name: 'PyTorch', icon: SiPytorch },
-  { name: 'Scikit-Learn', icon: SiScikitlearn },
-  { name: 'React', icon: SiReact },
+  { name: 'Pandas', icon: SiPandas },
+  { name: 'NumPy', icon: SiNumpy },
+  { name: 'React.js', icon: SiReact },
   { name: 'Next.js', icon: SiNextdotjs },
-  { name: 'Node.js', icon: SiNodedotjs },
+  { name: 'Vite', icon: SiVite },
+  { name: 'HTML5', icon: SiHtml5 },
+  { name: 'Tailwind CSS', icon: SiTailwindcss },
   { name: 'FastAPI', icon: SiFastapi },
-  { name: 'Flutter', icon: SiFlutter },
-  { name: 'MongoDB', icon: SiMongodb },
+  { name: 'Flask', icon: SiFlask },
+  { name: 'Node.js', icon: SiNodedotjs },
+  { name: 'Express.js', icon: SiExpress },
   { name: 'PostgreSQL', icon: SiPostgresql },
-  { name: 'Docker', icon: SiDocker },
-  { name: 'Socket.io', icon: SiSocketdotio },
-  { name: 'WebRTC', icon: SiWebrtc },
-  { name: 'Firebase', icon: SiFirebase },
-  { name: 'JWT', icon: SiJsonwebtokens }
+  { name: 'Supabase', icon: SiSupabase },
+  { name: 'MongoDB', icon: SiMongodb },
+  { name: 'SQLite', icon: SiSqlite },
+  { name: 'Git', icon: SiGit },
+  { name: 'GitHub', icon: SiGithub },
+  { name: 'Vercel', icon: SiVercel },
+  { name: 'Render', icon: SiRender }
 ];
 
 function Node({ position, skill }) {

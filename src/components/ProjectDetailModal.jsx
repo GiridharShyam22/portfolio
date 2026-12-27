@@ -8,6 +8,7 @@ import {
   SiPython, SiTensorflow, SiSocketdotio, SiNextdotjs,
   SiPostgresql, SiTailwindcss, SiVercel, SiHuggingface,
   SiVite, SiExpress, SiFirebase, SiDart, SiBinance,
+  SiTypescript, SiSupabase, SiOpencv, SiGoogle,
 } from 'react-icons/si';
 
 // Map icon string keys to actual icon components
@@ -16,6 +17,7 @@ const ICON_MAP = {
   SiPython, SiTensorflow, SiSocketdotio, SiNextdotjs,
   SiPostgresql, SiTailwindcss, SiVercel, SiHuggingface,
   SiVite, SiExpress, SiFirebase, SiDart, SiBinance,
+  SiTypescript, SiSupabase, SiOpencv, SiGoogle,
 };
 
 // Per-project theme tokens
@@ -218,25 +220,27 @@ export default function ProjectDetailModal({ project, onClose }) {
               {project.overview}
             </p>
 
-            {/* SCREENSHOT REEL — auto-scrolling, drag/swipe, pauses on hover */}
-            <div>
-              <h3 className={`text-xs font-mono tracking-widest uppercase mb-5 ${theme.accent}`}>Screenshots</h3>
-              <div className={`rounded-2xl border ${theme.accentBorder} overflow-hidden`}>
-                <ScreenshotReel
-                  images={project.screenshots.map((src, i) => ({
-                    src,
-                    alt: `${project.title} screenshot ${i + 1}`,
-                  }))}
-                  speed={40}
-                  height={280}
-                  gap={20}
-                  fadeColor={theme.fadeColor}
-                  borderClass={`border ${theme.border}`}
-                  glowColor={theme.glow}
-                  ariaLabel={`Screenshots for ${project.title}`}
-                />
+            {/* SCREENSHOT REEL — shown only when screenshots exist */}
+            {project.screenshots?.length > 0 && (
+              <div>
+                <h3 className={`text-xs font-mono tracking-widest uppercase mb-5 ${theme.accent}`}>Screenshots</h3>
+                <div className={`rounded-2xl border ${theme.accentBorder} overflow-hidden`}>
+                  <ScreenshotReel
+                    images={project.screenshots.map((src, i) => ({
+                      src,
+                      alt: `${project.title} screenshot ${i + 1}`,
+                    }))}
+                    speed={40}
+                    height={280}
+                    gap={20}
+                    fadeColor={theme.fadeColor}
+                    borderClass={`border ${theme.border}`}
+                    glowColor={theme.glow}
+                    ariaLabel={`Screenshots for ${project.title}`}
+                  />
+                </div>
               </div>
-            </div>
+            )}
 
             {/* TECH STACK — LOGO LOOP WITH TOOLTIP */}
             {logoItems.length > 0 && (

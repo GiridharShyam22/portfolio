@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Send, ArrowUpRight, Mail, BriefcaseBusiness } from 'lucide-react';
+import { Send, ArrowUpRight, Mail, BriefcaseBusiness, Phone, MapPin } from 'lucide-react';
 import { useResumeModal } from '../context/ResumeModalContext';
 import { useRef } from 'react';
 
@@ -146,7 +146,7 @@ export default function Contact() {
               </h2>
 
               <p className="text-base md:text-lg leading-relaxed max-w-lg mb-10" style={{ color: 'rgba(229,229,229,0.85)' }}>
-                Whether it's a full-stack product, a machine learning system, or a high-impact collaboration — I bring precision, speed, and reliability to every project. Open to internships, freelance work, and full-time roles.
+                B.Tech CSE (AI & ML) student graduating in 2027, with internship experience building multi-agent, Generative AI, and full-stack products end to end, including cloud deployment. Open to internships, freelance work, and full-time AI Engineer roles.
               </p>
 
               {/* CTA Buttons */}
@@ -202,9 +202,20 @@ export default function Contact() {
                   <Mail className="h-4 w-4 flex-shrink-0" style={{ color: '#727272' }} />
                   giridharsyamsamsani@gmail.com
                 </a>
-                <p className="mt-3 text-xs leading-relaxed" style={{ color: 'rgba(229,229,229,0.55)' }}>
-                   Share the opportunity, project brief, or collaboration idea. I respond promptly and professionally.
-                </p>
+                <a
+                  href="tel:+919705384535"
+                  className="mt-2.5 flex items-center gap-3 font-medium text-sm transition-colors"
+                  style={{ color: 'rgba(229,229,229,0.85)' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = '#fff'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(229,229,229,0.85)'; }}
+                >
+                  <Phone className="h-4 w-4 flex-shrink-0" style={{ color: '#727272' }} />
+                  +91 9705384535
+                </a>
+                <div className="mt-2.5 flex items-center gap-3 text-xs font-mono" style={{ color: 'rgba(229,229,229,0.6)' }}>
+                  <MapPin className="h-4 w-4 flex-shrink-0" style={{ color: '#727272' }} />
+                  Amalapuram, Andhra Pradesh
+                </div>
               </div>
 
               {/* Social links */}
@@ -219,10 +230,10 @@ export default function Contact() {
                     id: 'contact-linkedin',
                   },
                   {
-                    href: 'https://github.com/GiridharShyam22',
+                    href: 'https://github.com/GiridharShyam',
                     icon: GithubIcon,
                     label: 'GitHub',
-                    sub: 'github.com/GiridharShyam22',
+                    sub: 'github.com/GiridharShyam',
                     hoverColor: '#fff',
                     id: 'contact-github',
                   },

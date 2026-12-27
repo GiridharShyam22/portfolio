@@ -2,18 +2,38 @@ import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import SkillGraph from './3d/SkillGraph';
 
-const SKILLS = [
-  'Python', 'TensorFlow', 'OpenCV', 'PyTorch', 'Scikit-Learn',
-  'React.js', 'Next.js', 'Node.js', 'FastAPI', 'Flutter',
-  'MongoDB', 'PostgreSQL', 'Docker', 'Socket.io', 'WebRTC',
-  'spaCy', 'IPFS', 'Firebase', 'JWT', 'Bhashini',
+const SKILL_CATEGORIES = [
+  {
+    category: 'AI & Agentic Systems',
+    items: ['Generative AI', 'Large Language Models', 'AI Agents', 'Multi-Agent Systems', 'Retrieval-Augmented Generation', 'Prompt Engineering', 'Natural Language Processing'],
+  },
+  {
+    category: 'Machine Learning',
+    items: ['Machine Learning', 'Deep Learning', 'Computer Vision', 'TensorFlow', 'Keras', 'Scikit-learn', 'OpenCV', 'MediaPipe', 'Pandas', 'NumPy'],
+  },
+  {
+    category: 'Programming',
+    items: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'Java', 'C'],
+  },
+  {
+    category: 'Backend & APIs',
+    items: ['FastAPI', 'Flask', 'Node.js', 'Express.js', 'REST APIs', 'API Integration'],
+  },
+  {
+    category: 'Frontend',
+    items: ['React.js', 'Next.js', 'Vite', 'HTML5', 'CSS3', 'Tailwind CSS'],
+  },
+  {
+    category: 'Databases & Platforms',
+    items: ['PostgreSQL', 'Supabase', 'MongoDB', 'SQLite', 'Git', 'GitHub', 'Vercel', 'Render', 'LiveKit'],
+  },
 ];
 
 const STATS = [
-  { value: 'AI / ML', sub: 'Vision · NLP · Pipelines', color: '#727272' },
-  { value: 'Full-Stack', sub: 'React · Node · FastAPI', color: '#171717' },
-  { value: '15+', sub: 'Hackathons', color: '#727272' },
-  { value: '∞', sub: 'Learning Loop', color: '#727272' },
+  { value: 'AI & Agents', sub: 'LLMs · Multi-Agent · RAG', color: '#727272' },
+  { value: 'Full-Stack', sub: 'React · FastAPI · Node.js', color: '#a0a0a0' },
+  { value: '8.00 / 10', sub: 'CGPA · KIET (2023–2027)', color: '#727272' },
+  { value: '10+', sub: 'College & Unstop Hackathons', color: '#a0a0a0' },
 ];
 
 /* ── 3D Orbital Skill Ring ─────────────────────────────── */
@@ -122,23 +142,47 @@ export default function About() {
                 style={{ borderColor: 'rgba(114,114,114,0.5)' }}
               >
                 <p className="text-lg md:text-xl leading-relaxed font-medium" style={{ color: 'rgba(234,234,234,0.9)' }}>
-                  I'm <span className="font-bold" style={{ color: '#b7b7b7' }}>Giridhar Shyam Samsani</span> — a passionate AI & Machine Learning Developer with experience building intelligent applications using Computer Vision, ML pipelines, and full-stack technologies.
+                  I'm <span className="font-bold" style={{ color: '#b7b7b7' }}>Giridhar Shyam Samsani</span> — an AI Engineer and B.Tech Computer Science and Engineering (AI and Machine Learning) student, graduating in 2027.
                 </p>
               </div>
               <p className="text-base md:text-lg leading-relaxed" style={{ color: 'rgba(229,229,229,0.85)' }}>
-                I don't just build isolated apps — I orchestrate complex systems where databases, mobile clients, web dashboards, and AI inference engines interact seamlessly. From training ML models to crafting polished interfaces, I build end-to-end systems that make a tangible impact.
+                I have internship experience building multi-agent, Generative AI and full-stack products end to end, including cloud deployment. Skilled in Python, TypeScript, React, FastAPI, Node.js, PostgreSQL and Google Agent Development Kit.
               </p>
-              <p className="text-base leading-relaxed" style={{ color: 'rgba(229,229,229,0.7)' }}>
-                Actively participating in <span className="text-neutral-300 font-semibold">15+ hackathons</span>, coordinating the <span className="text-neutral-300 font-semibold">GCC Coding Club</span>, and constantly pushing the boundaries of what's possible.
-              </p>
+
+              {/* Education Card */}
+              <div
+                className="p-5 rounded-2xl"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(39,39,39,0.35), rgba(11,11,11,0.75))',
+                  border: '1px solid rgba(114,114,114,0.18)',
+                }}
+              >
+                <div className="text-[10px] font-mono uppercase tracking-[0.2em] mb-2" style={{ color: 'rgba(229,229,229,0.55)' }}>
+                  Education
+                </div>
+                <h3 className="text-base md:text-lg font-bold text-white leading-snug">
+                  B.Tech, Computer Science and Engineering (Artificial Intelligence and Machine Learning)
+                </h3>
+                <p className="text-sm mt-1" style={{ color: 'rgba(229,229,229,0.8)' }}>
+                  Kakinada Institute of Engineering and Technology (KIET)
+                </p>
+                <div className="flex flex-wrap items-center gap-3 mt-3 text-xs font-mono" style={{ color: 'rgba(229,229,229,0.65)' }}>
+                  <span className="px-2.5 py-1 rounded-full" style={{ background: 'rgba(114,114,114,0.14)', border: '1px solid rgba(114,114,114,0.28)' }}>
+                    2023–2027
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full" style={{ background: 'rgba(114,114,114,0.14)', border: '1px solid rgba(114,114,114,0.28)' }}>
+                    CGPA: 8.00/10
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* Quick facts */}
             <div className="grid grid-cols-3 gap-4 mt-8">
               {[
-                { num: '15+', label: 'Hackathons' },
-                { num: '5+', label: 'Projects' },
-                { num: '∞', label: 'Curiosity' },
+                { num: '3', label: 'Internships' },
+                { num: '10+', label: 'Hackathons' },
+                { num: '6', label: 'Certifications' },
               ].map(({ num, label }) => (
                 <div
                   key={label}
@@ -169,6 +213,50 @@ export default function About() {
             <SkillGraph />
           </motion.div>
         </div>
+
+        {/* Technical Skills Grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7 }}
+          className="mb-14"
+        >
+          <h3 className="font-mono text-sm tracking-[0.2em] uppercase mb-6 flex items-center gap-3" style={{ color: 'rgba(229,229,229,0.7)' }}>
+            <span style={{ color: '#727272' }}>/</span> Technical Skills
+          </h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {SKILL_CATEGORIES.map(({ category, items }) => (
+              <div
+                key={category}
+                className="p-5 rounded-2xl transition-all duration-300"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(20,20,20,0.85), rgba(11,11,11,0.92))',
+                  border: '1px solid rgba(114,114,114,0.14)',
+                }}
+              >
+                <div className="text-xs font-mono uppercase tracking-widest mb-3" style={{ color: '#b7b7b7' }}>
+                  {category}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-lg font-mono text-[11px]"
+                      style={{
+                        background: 'rgba(39,39,39,0.45)',
+                        border: '1px solid rgba(114,114,114,0.18)',
+                        color: 'rgba(229,229,229,0.85)',
+                      }}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Bottom: Stat Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

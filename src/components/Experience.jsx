@@ -5,35 +5,50 @@ import GlitchText from './GlitchText';
 
 const timeline = [
   {
-    id: 'gcc',
-    badge: 'Ongoing',
+    id: 'ndvtechsys',
+    badge: 'Internship',
     badgePulse: true,
-    title: 'Coordinator — GCC Coding Club',
-    sub: 'Technical Leadership',
-    color: '#727272',
-    glow: 'rgba(114,114,114,0.25)',
+    title: 'Frontend Developer Intern',
+    sub: 'NDVTechsys Solutions LLP',
+    color: '#a0a0a0',
+    glow: 'rgba(160,160,160,0.25)',
     icon: RiCodeSSlashLine,
     points: [
-      'Coordinating coding activities, technical events, and peer learning initiatives across the college',
-      'Promoting programming and problem-solving skills through workshops and competitions',
-      'Mentoring peers on DSA, web development, and machine learning fundamentals',
+      'Built multi-agent and Generative AI products end to end, including cloud deployment.',
+      'Developed frontends for around 5 production products using React.js and JavaScript.',
+      'Completed backend development and end-to-end deployment for 2 products.',
     ],
-    tags: ['Leadership', 'Event Management', 'Mentoring', 'Community Building'],
+    tags: ['React.js', 'JavaScript', 'Multi-Agent Systems', 'Generative AI', 'Cloud Deployment'],
   },
   {
-    id: 'expo',
-    badge: 'Completed',
+    id: 'c4gt',
+    badge: 'Internship',
     badgePulse: false,
-    title: 'Tech Expo Organizer',
-    sub: 'Event Management',
-    color: '#171717',
-    glow: 'rgba(23,23,23,0.25)',
+    title: 'Developer Intern',
+    sub: 'C4GT Hub',
+    color: '#888888',
+    glow: 'rgba(136,136,136,0.25)',
     icon: RiTeamLine,
     points: [
-      'Successfully organized a college-level Tech Expo with project showcases and technical demonstrations',
-      'Facilitated student engagement through interactive demos, poster sessions, and live coding challenges',
+      'Built full-stack products end to end as part of product development work.',
+      'Translated user and system requirements into application components and workflows for a Child Learning Support System architecture design.',
     ],
-    tags: ['Event Management', 'Coordination'],
+    tags: ['Full-Stack', 'System Architecture', 'Product Development'],
+  },
+  {
+    id: 'kill-program',
+    badge: 'March 2025 – July 2025',
+    badgePulse: false,
+    title: 'Computer Vision Intern',
+    sub: 'KILL Program',
+    color: '#727272',
+    glow: 'rgba(114,114,114,0.25)',
+    icon: RiRocketLine,
+    points: [
+      'Developed a computer-vision activity-recognition project targeting more than 400 human activity classes.',
+      'Prepared and preprocessed datasets, then experimented with and evaluated models.',
+    ],
+    tags: ['Computer Vision', 'Activity Recognition', '400+ Classes', 'Model Evaluation'],
   },
 ];
 
@@ -43,32 +58,39 @@ const achievements = [
     highlight: true,
     badge: 'Runner-Up',
     icon: GiTrophyCup,
-    title: 'Tackathon Communication Competition',
-    desc: 'Secured Runner-Up position demonstrating strong presentation, teamwork, and communication skills under competitive pressure.',
+    title: 'Communication Competition (Tackathon)',
+    desc: 'Runner-up in a communication competition (Tackathon); conducted and participated in college technical expos.',
     stat: '2nd Place',
     statLabel: 'Recognition',
-    color: '#727272',
-    glow: 'rgba(167,167,167,0.3)',
+    color: '#a0a0a0',
+    glow: 'rgba(160,160,160,0.3)',
   },
   {
     id: 'hackathons',
     highlight: true,
     badge: 'Active Participant',
     icon: RiRocketLine,
-    title: '15+ Hackathons',
-    desc: 'Participated in 15+ monthly hackathons, gaining hands-on experience in innovation, rapid prototyping, teamwork, and problem-solving.',
-    stat: '15+ Events',
-    statLabel: 'Experience',
-    color: '#727272',
-    glow: 'rgba(114,114,114,0.25)',
+    title: '10+ College & Unstop Hackathons',
+    desc: 'Participated in 10+ college hackathons and an Unstop hackathon.',
+    stat: '10+ Events',
+    statLabel: 'Hackathons',
+    color: '#888888',
+    glow: 'rgba(136,136,136,0.25)',
   },
 ];
 
 const smallCards = [
-  { icon: RiCodeSSlashLine, badge: 'Coordinator', title: 'GCC Coding Club', desc: 'Coordinating coding activities and events to foster programming culture.', color: '#727272' },
-  { icon: RiTeamLine,       badge: 'Organizer',   title: 'Tech Expo',       desc: 'Organized a college-level Tech Expo with project showcases.', color: '#171717' },
-  { icon: RiRocketLine,     badge: 'Builder',      title: 'AI & ML Projects', desc: 'Developed multiple AI/ML and full-stack projects solving real-world challenges.', color: '#727272' },
-  { icon: RiAwardLine,      badge: 'Innovator',    title: 'Rapid Prototyping', desc: 'Consistent track record building functional prototypes under time constraints.', color: '#727272' },
+  { icon: RiCodeSSlashLine, badge: 'Coordinator', title: 'Google Coding Club (GCC)', desc: 'Coordinated Google Coding Club (GCC) activities and supported technical events.', color: '#a0a0a0' },
+  { icon: RiTeamLine,       badge: 'Volunteer',   title: 'AI Summits & AI Fusion',    desc: 'Volunteered at three AI summits and coordinated AI Fusion activities.', color: '#888888' },
+];
+
+const certifications = [
+  { title: 'Fundamentals of AI Agents', issuer: 'Higgsfield' },
+  { title: 'Future Forward: AI for Innovation', issuer: 'IBM SkillsBuild' },
+  { title: 'Foundations of Modern Machine Learning (FMML)', issuer: 'IIIT' },
+  { title: 'Artificial Intelligence and Machine Learning Virtual Internship', issuer: 'EduSkills' },
+  { title: 'Python Development Training', issuer: 'EduSkills' },
+  { title: 'Full Stack Development', issuer: 'EduSkills' },
 ];
 
 /* ── Timeline Node ─────────────────────── */
@@ -243,8 +265,8 @@ export default function Experience() {
             <span className="font-mono text-xs tracking-[0.25em] uppercase text-neutral-400/70">03 — Journey</span>
           </div>
           <h2 className="text-4xl md:text-6xl font-extrabold flex flex-wrap gap-3" style={{ fontFamily: 'Space Grotesk' }}>
-            <GlitchText text="Activities &" className="text-white" />
-            <span className="text-transparent bg-clip-text" style={{ background: 'linear-gradient(135deg, #727272, #727272, #171717)', WebkitBackgroundClip: 'text' }}>
+            <GlitchText text="Experience &" className="text-white" />
+            <span className="text-transparent bg-clip-text" style={{ background: 'linear-gradient(135deg, #a0a0a0, #727272)', WebkitBackgroundClip: 'text' }}>
               Achievements
             </span>
           </h2>
@@ -255,17 +277,17 @@ export default function Experience() {
           {/* LEFT: Timeline */}
           <motion.div style={{ y: yLeft }}>
             <h3 className="font-mono text-sm tracking-[0.2em] uppercase mb-8 flex items-center gap-3" style={{ color: 'rgba(229,229,229,0.7)' }}>
-              <span style={{ color: '#727272' }}>/</span> Leadership
+              <span style={{ color: '#727272' }}>/</span> Experience
             </h3>
             {timeline.map((item, i) => (
               <TimelineEntry key={item.id} item={item} index={i} />
             ))}
           </motion.div>
 
-          {/* RIGHT: Achievements */}
+          {/* RIGHT: Achievements & Leadership */}
           <motion.div style={{ y: yRight }}>
             <h3 className="font-mono text-sm tracking-[0.2em] uppercase mb-8 flex items-center gap-3" style={{ color: 'rgba(229,229,229,0.7)' }}>
-              <span style={{ color: '#727272' }}>/</span> Recognition
+              <span style={{ color: '#727272' }}>/</span> Achievements & Leadership
             </h3>
 
             <div className="space-y-4 mb-6">
@@ -275,7 +297,7 @@ export default function Experience() {
             </div>
 
             {/* Small cards grid */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid sm:grid-cols-2 gap-3 mb-10">
               {smallCards.map(({ icon: Icon, badge, title, desc, color }, i) => (
                 <motion.div
                   key={title}
@@ -303,6 +325,35 @@ export default function Experience() {
                   </div>
                   <h4 className="text-sm font-bold text-white mb-1">{title}</h4>
                   <p className="text-[11px] leading-relaxed" style={{ color: 'rgba(229,229,229,0.6)' }}>{desc}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Certifications */}
+            <h3 className="font-mono text-sm tracking-[0.2em] uppercase mb-5 flex items-center gap-3" style={{ color: 'rgba(229,229,229,0.7)' }}>
+              <span style={{ color: '#727272' }}>/</span> Certifications
+            </h3>
+            <div className="grid gap-3">
+              {certifications.map((cert, i) => (
+                <motion.div
+                  key={cert.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ delay: i * 0.05 }}
+                  className="flex items-center justify-between gap-4 px-4 py-3.5 rounded-xl"
+                  style={{
+                    background: 'rgba(20,20,20,0.72)',
+                    border: '1px solid rgba(114,114,114,0.14)',
+                  }}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <RiAwardLine className="flex-shrink-0 text-neutral-400" size={16} />
+                    <span className="text-sm font-medium text-white/90 leading-snug">{cert.title}</span>
+                  </div>
+                  <span className="flex-shrink-0 px-2.5 py-1 rounded-full font-mono text-[10px]" style={{ background: 'rgba(114,114,114,0.12)', border: '1px solid rgba(114,114,114,0.25)', color: '#b7b7b7' }}>
+                    {cert.issuer}
+                  </span>
                 </motion.div>
               ))}
             </div>

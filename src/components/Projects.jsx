@@ -7,12 +7,10 @@ import { useCyberSounds } from '../context/SoundContext';
 
 /* ── Project theme config ──────────────────── */
 const themes = {
-  1: { color: '#9a9a9a', glow: 'rgba(154,154,154,0.25)',  label: 'Trading AI' },
-  2: { color: '#9f9f9f', glow: 'rgba(159,159,159,0.25)',  label: 'Finance' },
-  3: { color: '#a7a7a7', glow: 'rgba(167,167,167,0.25)',  label: 'Mental Health AI' },
-  4: { color: '#a0a0a0', glow: 'rgba(160,160,160,0.25)', label: 'Event Platform' },
-  5: { color: '#a0a0a0', glow: 'rgba(160,160,160,0.25)', label: 'Healthcare' },
-  6: { color: '#c4c4c4', glow: 'rgba(196,196,196,0.25)',  label: 'AI Recruiting' },
+  1: { color: '#9a9a9a', glow: 'rgba(154,154,154,0.25)',  label: 'AI Agent Platform' },
+  2: { color: '#9f9f9f', glow: 'rgba(159,159,159,0.25)',  label: 'Multi-Agent · Cloud' },
+  3: { color: '#a7a7a7', glow: 'rgba(167,167,167,0.25)',  label: 'Video AI · WebRTC' },
+  4: { color: '#a0a0a0', glow: 'rgba(160,160,160,0.25)',  label: 'FinTech SaaS' },
 };
 
 /* ── Holographic 3D Card ───────────────────── */
@@ -61,14 +59,22 @@ function HoloCard({ project, onOpen }) {
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onMouseEnter={playHover}
+      onMouseLeave={(e) => {
+        handleMouseLeave();
+        e.currentTarget.style.borderColor = 'rgba(114,114,114,0.12)';
+        e.currentTarget.style.boxShadow = '0 4px 30px rgba(4,4,4,0.5)';
+      }}
+      onMouseEnter={(e) => {
+        playHover();
+        e.currentTarget.style.borderColor = `${theme.color}50`;
+        e.currentTarget.style.boxShadow = `0 8px 50px ${theme.glow}, 0 0 0 1px ${theme.color}20`;
+      }}
       onClick={handleClick}
       role="button"
       tabIndex={0}
       aria-label={`View ${project.title} case study`}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onOpen(project); }}
-      className="relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-150 group"
+      className="relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-150 group h-full"
       style={{
         background: 'linear-gradient(135deg, rgba(20,20,20,0.95), rgba(11,11,11,0.98))',
         border: `1px solid rgba(114,114,114,0.12)`,
@@ -76,10 +82,6 @@ function HoloCard({ project, onOpen }) {
         willChange: 'transform',
         transformStyle: 'preserve-3d',
         transition: 'transform 0.08s ease-out, box-shadow 0.3s ease',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = `${theme.color}50`;
-        e.currentTarget.style.boxShadow = `0 8px 50px ${theme.glow}, 0 0 0 1px ${theme.color}20`;
       }}
     >
       {/* Foil shine overlay */}
@@ -152,30 +154,48 @@ function HoloCard({ project, onOpen }) {
                 APK
               </a>
             )}
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="p-1.5 rounded-lg transition-all duration-200"
-              style={{ color: 'rgba(229,229,229,0.5)' }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = '#fff'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(229,229,229,0.5)'; }}
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-              </svg>
-            </a>
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="p-1.5 rounded-lg transition-all duration-200"
+                style={{ color: 'rgba(229,229,229,0.5)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = '#fff'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(229,229,229,0.5)'; }}
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
+                </svg>
+              </a>
+            )}
           </div>
         </div>
 
         {/* Description */}
         <p
-          className="text-sm md:text-base leading-relaxed flex-1 mb-5"
+          className="text-sm md:text-base leading-relaxed mb-4"
           style={{ color: 'rgba(229,229,229,0.85)', transform: 'translateZ(4px)' }}
         >
-          {project.description.length > 160 ? project.description.slice(0, 160) + '…' : project.description}
+          {project.description}
         </p>
+
+        {/* Key bullet highlights from resume */}
+        {project.keyFeatures?.length > 0 && (
+          <ul className="space-y-2 mb-6 flex-1" style={{ transform: 'translateZ(4px)' }}>
+            {project.keyFeatures.map((point, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-2 text-xs md:text-sm leading-relaxed"
+                style={{ color: 'rgba(229,229,229,0.72)' }}
+              >
+                <span className="mt-0.5 flex-shrink-0" style={{ color: theme.color }}>▹</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Tags + View Case Study */}
         <div className="flex items-end justify-between gap-3 mt-auto">
@@ -278,39 +298,20 @@ export default function Projects() {
             </div>
           </motion.div>
 
-          {/* Featured: 3-col on large, 1-col on small */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
-            {featured.map((project, i) => (
+          {/* Projects Grid: clean balanced 2x2 on desktop */}
+          <div className="grid md:grid-cols-2 gap-6">
+            {projects.map((project, i) => (
               <motion.div
                 key={project.id}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={{ delay: i * 0.12, duration: 0.6 }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                className="h-full"
               >
                 <HoloCard project={project} onOpen={setSelected} />
               </motion.div>
             ))}
-          </div>
-
-          {/* Rest: 2-col or 3-col */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {rest.map((project, i) => {
-              const colIndex = i % 3;
-              const yOffset = colIndex === 0 ? yCol1 : colIndex === 1 ? yCol2 : yCol3;
-              return (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ delay: i * 0.1, duration: 0.6 }}
-                  style={{ y: yOffset }}
-                >
-                  <HoloCard project={project} onOpen={setSelected} />
-                </motion.div>
-              );
-            })}
           </div>
         </div>
       </section>
